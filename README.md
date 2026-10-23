@@ -1,6 +1,6 @@
 # SkillLoom free skills
 
-34 agent skills, MIT licensed, free to use and modify.
+29 agent skills, MIT licensed, free to use and modify.
 
 A skill is a folder your coding agent loads on demand: `SKILL.md` plus the references and
 scripts it needs. These produce finished artefacts — slide decks, web pages, motion clips —
@@ -19,7 +19,7 @@ npx skillloom-cli install <slug>
 
 ### As a Claude Code plugin
 
-All 34 at once, kept up to date:
+All 29 at once, kept up to date:
 
 ```bash
 claude plugin marketplace add purewater2011/skillloom-skills
@@ -76,18 +76,13 @@ Requirements: Node.js 20+. Motion and video skills also need FFmpeg and Chromium
 | [Scrapbook Resume Site](skills/sl-scrapbook-resume-site/) | Turn a creative professional's resume into a responsive portfolio site with a lanyard-style profile badge, paper-like project previews, cobalt highlights, and clear career history. | [Preview](https://skillloom.dev/skills/sl-scrapbook-resume-site) |
 | [Slate Admin Console UI Block](skills/sl-slate-admin-console-ui-block/) | A reusable operations console block with key metrics, searchable account records, and working record editing. Designed for product teams that need a focused admin surface. | [Preview](https://skillloom.dev/skills/sl-slate-admin-console-ui-block) |
 
-### Motion and video (8)
+### Motion and video (3)
 
 | Skill | What it makes | |
 |---|---|---|
-| [Agent-Chorus Capability Reel Story Film](skills/sl-agent-chorus-capability-reel-story-film/) | A short launch film that repeats one prompt across four product surfaces, turning a request into visible work. Built for social feeds with hard cuts, readable interface moments, and proof grounded in the material you provide. | [Preview](https://skillloom.dev/skills/sl-agent-chorus-capability-reel-story-film) |
-| [Code-Change Explainer Story Film](skills/sl-code-change-explainer-story-film/) | A short, locally rendered video that turns a verified software fix into a clear narrative: the failure, the change, the proof, and the result. Framed code evidence and restrained editorial motion make it suitable for launch updates and changelogs. | [Preview](https://skillloom.dev/skills/sl-code-change-explainer-story-film) |
 | [Count Up Hero Number Driven Ui Story Film](skills/sl-count-up-hero-number-driven-ui-story-film/) | A guided video-narrative skill for turning one measurable product promise into a sharp launch film. It combines count-up typography, cursor-led UI choreography, editorial answer lines, and near-black interface panels on a white field. | [Preview](https://skillloom.dev/skills/sl-count-up-hero-number-driven-ui-story-film) |
-| [Device-Canvas Product Story Film](skills/sl-device-canvas-product-story-film/) | A locally rendered product-launch film that turns a real user problem into a dimensional device reveal, focused interface moment, and evidence-led ending. | [Preview](https://skillloom.dev/skills/sl-device-canvas-product-story-film) |
-| [Liquid-Rupture Logo Reveal Story Film](skills/sl-liquid-rupture-logo-reveal-story-film/) | A cinematic social brand film that turns a fictional logo reveal into a short narrative: tension gathers in liquid colour fields, the system finds form, one rupture exposes the identity, and the final lockup lands with editorial restraint. | [Preview](https://skillloom.dev/skills/sl-liquid-rupture-logo-reveal-story-film) |
 | [Synchronized Action Checklist Motion Clip](skills/sl-synchronized-action-checklist-motion-clip/) | A focused wide-format b-roll animation for showing a short publishing workflow moving from pending to complete in one controlled visual rhythm. It is built for social creators and educators who need polished, editable motion without a generation model. | [Preview](https://skillloom.dev/skills/sl-synchronized-action-checklist-motion-clip) |
 | [Title Scene Takeover Motion Clip](skills/sl-title-scene-takeover-motion-clip/) | A focused motion clip for title scenes, lesson openers, and recurring editorial posts. It uses a saturated ground, an oversized didone title, a restrained grotesk caption, and one precise accent movement to make a series name feel established without visual noise. | [Preview](https://skillloom.dev/skills/sl-title-scene-takeover-motion-clip) |
-| [Velocity-Matched UI Sting Story Film](skills/sl-velocity-matched-ui-sting-story-film/) | A narrative video skill for turning a software workflow into a fast, memorable social brand film. It choreographs interface fragments, counters, proof bars, and end-card typography around one motion language. Use it for launches, campaign cutdowns, and product stories that need a distinctive visual signature. | [Preview](https://skillloom.dev/skills/sl-velocity-matched-ui-sting-story-film) |
 
 ## Rendered previews
 
@@ -95,7 +90,7 @@ Every skill has a rendered sample of its output on [skillloom.dev](https://skill
 the tables above go straight to them. Browsing the previews is the fastest way to tell
 whether a skill makes the thing you want.
 
-There is a larger paid catalog there too. These 34 are the free ones, mirrored
+There is a larger paid catalog there too. These 29 are the free ones, mirrored
 here under MIT so you can read them, fork them and learn from how they are written.
 
 ## License
