@@ -1,0 +1,508 @@
+{
+  "version": 1,
+  "meta": {
+    "product": "Tandem",
+    "source_url": "https://tandem.example/",
+    "language": "en",
+    "target_seconds": 75,
+    "resolution": "1080p",
+    "fps": 30,
+    "seed": 3
+  },
+  "brand": {
+    "accent": "#E4947C",
+    "canvas": "porcelain-warm",
+    "logo": "research:brand/logo.svg",
+    "wordmark": "Tandem",
+    "tagline": {
+      "text": "AI teammates that finish the work",
+      "accent": [
+        "finish the work"
+      ],
+      "source_ids": [
+        "copy:0"
+      ]
+    }
+  },
+  "music": {
+    "source": "none",
+    "virtual_bpm": 120
+  },
+  "chapters": [
+    {
+      "id": "crew",
+      "word": "Crew",
+      "pillar": "What it is",
+      "source_ids": [
+        "copy:1"
+      ]
+    },
+    {
+      "id": "desktop",
+      "word": "Desktop",
+      "pillar": "Where it works",
+      "source_ids": [
+        "copy:4"
+      ]
+    },
+    {
+      "id": "routines",
+      "word": "Routines",
+      "pillar": "Runs on a schedule",
+      "source_ids": [
+        "copy:6"
+      ]
+    },
+    {
+      "id": "app",
+      "word": "App",
+      "pillar": "Surprise: the mobile app",
+      "is_surprise": true,
+      "source_ids": [
+        "copy:13"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "g01",
+      "type": "cold_open",
+      "name": "Tandem",
+      "logo": "research:brand/logo-light.svg"
+    },
+    {
+      "id": "g02",
+      "type": "intro_line",
+      "beats": 3,
+      "line": {
+        "text": "Introducing Tandem",
+        "source_ids": [
+          "copy:0"
+        ]
+      }
+    },
+    {
+      "id": "g03",
+      "type": "hero_word",
+      "beats": 5,
+      "word": "Meet",
+      "then": {
+        "text": "Meet your AI crew",
+        "accent": [
+          "crew"
+        ],
+        "source_ids": [
+          "copy:1"
+        ]
+      }
+    },
+    {
+      "id": "g04",
+      "type": "divider",
+      "beats": 4,
+      "chapter": "crew"
+    },
+    {
+      "id": "g05",
+      "type": "statement",
+      "beats": 6,
+      "chapter": "crew",
+      "lines": [
+        {
+          "text": "Keep your crew free of busywork",
+          "accent": [
+            "busywork"
+          ],
+          "source_ids": [
+            "copy:21"
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "kind": "strike",
+          "target": "busywork",
+          "at_beat": 3
+        }
+      ]
+    },
+    {
+      "id": "g06",
+      "type": "statement",
+      "beats": 6,
+      "chapter": "crew",
+      "lines": [
+        {
+          "text": "You decide what matters",
+          "source_ids": [
+            "copy:22"
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "kind": "circle",
+          "target": "You",
+          "at_beat": 2.5
+        }
+      ]
+    },
+    {
+      "id": "g07",
+      "type": "statement",
+      "beats": 6,
+      "chapter": "crew",
+      "lines": [
+        {
+          "text": "Tandem gives your team focus",
+          "source_ids": [
+            "copy:22"
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "kind": "superscript",
+          "target": "focus",
+          "at_beat": 2
+        },
+        {
+          "kind": "squiggle",
+          "target": "focus",
+          "at_beat": 3
+        }
+      ]
+    },
+    {
+      "id": "g08",
+      "type": "statement",
+      "beats": 5,
+      "chapter": "crew",
+      "lines": [
+        {
+          "text": "Tandem is your AI crew",
+          "accent": [
+            "AI crew"
+          ],
+          "source_ids": [
+            "copy:1"
+          ]
+        }
+      ],
+      "inline_image": "research:assets/mascot-a.png",
+      "inline_image_after": "Tandem"
+    },
+    {
+      "id": "g09",
+      "type": "divider",
+      "beats": 3,
+      "chapter": "desktop"
+    },
+    {
+      "id": "g10",
+      "type": "ui_shot",
+      "beats": 10,
+      "chapter": "desktop",
+      "source": {
+        "kind": "screenshot",
+        "image": "research:screens/p0-desktop-fold@2x.png",
+        "frame": "browser"
+      },
+      "background": "brand_gradient",
+      "camera": [
+        {
+          "at_beat": 0,
+          "rect": [
+            0,
+            0,
+            2880,
+            1800
+          ]
+        },
+        {
+          "at_beat": 3,
+          "rect": [
+            568,
+            420,
+            2000,
+            1125
+          ],
+          "duration_beats": 2
+        }
+      ],
+      "cursor": [
+        {
+          "at_beat": 5,
+          "target": "el:0",
+          "click": true
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "type_text",
+          "at_beat": 6,
+          "target": "el:0",
+          "text": "Draft replies in my voice.",
+          "cover": "#FFFFFF",
+          "source_ids": [
+            "copy:8"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g11",
+      "type": "ui_shot",
+      "beats": 8,
+      "chapter": "desktop",
+      "source": {
+        "kind": "rebuilt",
+        "component": "prompt_box",
+        "data": {
+          "label": "Ask your agent",
+          "text": "Install Tandem and connect my inbox."
+        },
+        "source_ids": [
+          "copy:27"
+        ]
+      },
+      "background": "porcelain",
+      "camera": [
+        {
+          "at_beat": 0,
+          "rect": [
+            360,
+            178,
+            1200,
+            675
+          ]
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "type_text",
+          "at_beat": 1,
+          "rect": [
+            420,
+            520,
+            1080,
+            80
+          ],
+          "text": "Install Tandem and connect my inbox.",
+          "cover": "#FFFFFF",
+          "source_ids": [
+            "copy:27"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g12",
+      "type": "icon_statement",
+      "beats": 4,
+      "chapter": "desktop",
+      "icons": [
+        "builtin:icon/mail",
+        "builtin:icon/calendar",
+        "builtin:icon/wallet",
+        "builtin:icon/heart-pulse",
+        "builtin:icon/shopping-bag"
+      ],
+      "focus_index": 2,
+      "line": {
+        "text": "Mail. Calendar. Money. Health.",
+        "source_ids": [
+          "copy:23"
+        ]
+      }
+    },
+    {
+      "id": "g13",
+      "type": "broll_caption",
+      "beats": 9,
+      "chapter": "desktop",
+      "clip": "builtin:placeholder/broll.mp4",
+      "lines": [
+        {
+          "text": "Working",
+          "source_ids": [
+            "copy:5"
+          ]
+        },
+        {
+          "text": "around the clock.",
+          "source_ids": [
+            "copy:5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g14",
+      "type": "divider",
+      "beats": 3,
+      "chapter": "routines"
+    },
+    {
+      "id": "g15",
+      "type": "plate_title",
+      "beats": 4,
+      "chapter": "routines",
+      "plate": "builtin:placeholder/plate.png",
+      "title": {
+        "text": "Real results",
+        "source_ids": [
+          "copy:3"
+        ]
+      }
+    },
+    {
+      "id": "g16",
+      "type": "plate_cards",
+      "beats": 8,
+      "chapter": "routines",
+      "plate": "builtin:placeholder/plate.png",
+      "title": {
+        "text": "Three steps. Done.",
+        "source_ids": [
+          "copy:24"
+        ]
+      },
+      "layout": "checklist",
+      "cards": [
+        {
+          "text": "Pick a teammate",
+          "source_ids": [
+            "copy:25"
+          ]
+        },
+        {
+          "text": "Connect your tools",
+          "source_ids": [
+            "copy:25"
+          ]
+        },
+        {
+          "text": "Set the schedule",
+          "source_ids": [
+            "copy:25"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g17",
+      "type": "plate_cards",
+      "beats": 6,
+      "chapter": "routines",
+      "plate": "builtin:placeholder/plate.png",
+      "title": {
+        "text": "Hand-picked teammates",
+        "source_ids": [
+          "copy:26"
+        ]
+      },
+      "layout": "stat",
+      "cards": [
+        {
+          "label": "Teammates ready",
+          "value": "5",
+          "text": "Sales · Talent · Expenses · Bugs · Staff",
+          "source_ids": [
+            "copy:20",
+            "copy:12"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g18",
+      "type": "montage",
+      "beats": 8,
+      "chapter": "routines",
+      "items": [
+        {
+          "image": "research:screens/p0-mobile-fold@3x.png",
+          "beats": 2,
+          "camera": "push_in"
+        },
+        {
+          "image": "research:screens/p0-desktop-fold@2x.png",
+          "beats": 3,
+          "camera": "pan_down"
+        },
+        {
+          "image": "research:screens/p0-mobile-fold@3x.png",
+          "beats": 3,
+          "camera": "still"
+        }
+      ]
+    },
+    {
+      "id": "g19",
+      "type": "omt",
+      "beats": 6
+    },
+    {
+      "id": "g20",
+      "type": "divider",
+      "beats": 3,
+      "chapter": "app"
+    },
+    {
+      "id": "g21",
+      "type": "pill_burst",
+      "beats": 8,
+      "chapter": "app",
+      "steps": [
+        "Tandem",
+        "Tandem for mobile"
+      ],
+      "burst": [
+        "research:assets/mascot-a.png",
+        "research:assets/mascot-b.png",
+        "research:assets/mascot-c.png",
+        "research:assets/mascot-a.png",
+        "research:assets/mascot-b.png",
+        "research:assets/mascot-c.png",
+        "research:assets/mascot-a.png",
+        "research:assets/mascot-b.png"
+      ],
+      "source_ids": [
+        "copy:13"
+      ]
+    },
+    {
+      "id": "g22",
+      "type": "device_on_plate",
+      "beats": 10,
+      "chapter": "app",
+      "plate": "builtin:placeholder/plate.png",
+      "screen": "research:screens/p0-mobile-fold@3x.png",
+      "lines": [
+        {
+          "text": "Your crew,",
+          "source_ids": [
+            "copy:14"
+          ]
+        },
+        {
+          "text": "in your pocket.",
+          "source_ids": [
+            "copy:14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "g23",
+      "type": "end_card",
+      "beats": 16,
+      "decor": [
+        "research:assets/mascot-a.png",
+        "research:assets/mascot-b.png",
+        "research:assets/mascot-c.png"
+      ]
+    }
+  ]
+}

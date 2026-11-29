@@ -1,0 +1,56 @@
+{
+  "name": "Minimal Cinematic Launch Film",
+  "description": "Turn a product URL or brief into a 45-90 second 16:9 launch film (80 s by default): kinetic type, product UI with camera moves, chapter cards and cinematic plates, cut to the beat and rendered locally to MP4. Version 2.0 is a new storyboard engine that checks every claim against its source.",
+  "whatYouGet": [
+    "A 16:9 MP4 at 1080p (2K or 4K on request), 45-90 seconds, cut frame-exactly to a beat grid or your own music",
+    "An editable storyboard and HyperFrames composition, so copy, order and timing can change and re-render",
+    "Layout and final contact sheets, a beat table and QA reports, plus a validator for the delivered video",
+    "Every on-screen line traced to your site or brief, with no invented numbers, quotes or customers"
+  ],
+  "goodFit": [
+    "A founder or product team announcing a launch, a new feature or a release",
+    "A SaaS, app or developer tool with a website or a written product brief",
+    "Teams that want a polished film without footage, presenters or an editing suite"
+  ],
+  "notFor": [
+    "Presenter-led, voice-over or subtitled films, or vertical and square formats",
+    "Ads that need claims, results or customers that are not on your site or brief",
+    "Recreating another company's brand, logo or launch video"
+  ],
+  "requiredInputs": [
+    "Your product's website URL, or a short written brief if there is no site",
+    "Optional: length (default 80 s), resolution, accent colour and your own music file",
+    "Optional: a SkillLoom generation key or your own keys if you want generated background plates"
+  ],
+  "faq": [
+    {
+      "q": "Do I need an API key?",
+      "a": "No. By default everything renders locally for free: missing background plates become a brand gradient and product UI is rebuilt from your site. Generated plates are optional, priced up front and charged to your prepaid SkillLoom key (about $0.14 each) only after you approve."
+    },
+    {
+      "q": "Can it use our real interface?",
+      "a": "Yes. Research screenshots your site and the film pushes the camera into the real UI, or rebuilds clean, brand-tinted UI from your copy when a page is hard to capture."
+    },
+    {
+      "q": "Will it make up features or numbers?",
+      "a": "No. Every on-screen line must cite your site or brief, and numbers must be quoted exactly; the validator stops the build otherwise."
+    },
+    {
+      "q": "What changed in version 2.0?",
+      "a": "A new engine: research from a URL or brief, a validated storyboard, 15 scene types, beat-synced cuts, HyperFrames rendering up to 4K, and layout and final QA. The default length is now 80 s (45-90 s). Projects made with 1.x are not converted."
+    }
+  ],
+  "demoPrompt": "/sl-minimal-cinematic-launch-film Make an 80-second 16:9 launch film for Ordinly, the fictional project workspace described in this skill's bundled brief (examples/ordinly). Work offline from that brief and its example storyboard, keep every on-screen line sourced from the brief, use no paid media and save the MP4 in the current directory.",
+  "followUpPrompts": [
+    "Make the same kind of film for our product at <your website URL>.",
+    "Cut a 45-second version with only the two strongest chapters.",
+    "Add generated background plates for the chapter cards and show me the price first."
+  ],
+  "dependencies": [
+    "Node.js 22+",
+    "FFmpeg (ffmpeg and ffprobe on PATH)",
+    "Chrome Headless Shell (one-time download of about 100 MB with `hyperframes browser ensure`; a desktop Chrome only if doctor confirms it renders full 1920×1080 pages)",
+    "npm packages pinned by package-lock.json (npm ci): HyperFrames 0.8.164, GSAP, Playwright core"
+  ],
+  "externalCostNote": "Free by default: everything renders locally and needs no API key. Optional background plates from the SkillLoom generation gateway (GPT Image 2, $0.14 per 2K plate, usually 3 per film) are charged to your prepaid SkillLoom key only after you approve the price table; your own OpenAI-compatible, FAL or ElevenLabs keys also work."
+}

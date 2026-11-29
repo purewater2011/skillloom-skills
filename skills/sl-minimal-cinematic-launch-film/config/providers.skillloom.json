@@ -1,0 +1,7 @@
+{
+  "_note": "Preset: background plates from the SkillLoom generation gateway (paid from your prepaid SkillLoom key; plan-media prints the price, gen-media needs --approve and --confirm-paid). Everything else stays offline. Use with --config config/providers.skillloom.json.",
+  "extends": "providers.example.json",
+  "defaults": {
+    "plate": "skillloom"
+  }
+}

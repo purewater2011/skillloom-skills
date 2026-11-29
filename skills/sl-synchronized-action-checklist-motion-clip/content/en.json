@@ -1,50 +1,54 @@
 {
   "name": "Synchronized Action Checklist Motion Clip",
-  "description": "A focused wide-format b-roll animation for showing a short publishing workflow moving from pending to complete in one controlled visual rhythm. It is built for social creators and educators who need polished, editable motion without a generation model.",
+  "description": "A 7.5-second single-shot clip where a three-step checklist and a drawn phone move together: for each step the phone acts first and its row ticks a beat later, then the post ends up Scheduled. Your words and cover photo, 16:9 or 9:16, rendered on your machine.",
   "whatYouGet": [
-    "Wide HTML/CSS composition rendered to a local MP4",
-    "Synchronized checklist reveal and completion motion",
-    "Minimal dark editorial styling with one accent color",
-    "Editable copy, timing, rows, and palette values"
+    "A 7.5-second MP4, 1920x1080 or 1080x1920: one shot, with no cut, title card or end card",
+    "A checklist whose three rows tick right after the phone picks the cover, trims the clip and switches the schedule on",
+    "A closing beat where the Draft tag and the Post button turn into Scheduled, then nearly two seconds of stillness",
+    "Your own words, cover photo and palette (paper, clay or night), with the film checked against the preview on your machine"
   ],
   "goodFit": [
-    "Social posts explaining a repeatable publishing routine",
-    "Educational clips that turn process steps into visual rhythm",
-    "Series content that needs a consistent motion language"
+    "A short before-you-publish or how-it-works clip where each of three steps has a result you can see on a screen",
+    "A series that needs the same clip in 16:9 and 9:16, in the palette of the series"
   ],
   "notFor": [
-    "Detailed software walkthroughs with screenshots",
-    "Brand campaigns requiring logos or licensed visual assets"
+    "More or fewer than three steps, long lists, subtitles, voice-over or music",
+    "Recordings of a real app, or another product's screen, logo or brand"
   ],
   "requiredInputs": [
-    "Two to four short publishing actions",
-    "Target social channel or crop context",
-    "Optional closing line",
-    "Desired duration from 6 to 12 seconds"
+    "Three short steps and a heading for the list",
+    "The words for the phone: app title, tags, caption, clip lengths, schedule and button",
+    "Optional: a cover photo you may use, a palette, and 16:9 or 9:16"
   ],
   "faq": [
     {
-      "q": "Can I change the checklist copy after rendering?",
-      "a": "Yes. The deliverable keeps the action labels, timing, accent color, and closing line in editable HTML and CSS so the same motion system can be reused."
+      "q": "Does it need a video model or an API key?",
+      "a": "No. The clip is built from HTML and CSS and rendered with HyperFrames on your own machine, so there is no key and nothing is uploaded. The first run installs about 120 MB of packages and, only if your Chrome would crop the page, a browser of about 100 MB."
     },
     {
-      "q": "Does this use a video generation model?",
-      "a": "No. The agent builds a deterministic HTML/CSS composition and renders the MP4 locally, which keeps the output consistent and easy to revise."
+      "q": "Can I use my own cover photo?",
+      "a": "Yes. Put the picture beside clip.json and name it in assets.cover. It fills the cover and the six frames of the trimmer, each frame a different crop, so any landscape photo of 1200 px or more works. Use a picture you made or may use."
     },
     {
-      "q": "How many actions should the clip contain?",
-      "a": "Two to four short actions work best. Each line should describe one observable publishing task and remain concise enough to scan during the final hold."
+      "q": "What does the phone show?",
+      "a": "A post editor drawn for this skill: a cover photo, a caption, a clip trimmer, a schedule switch and a button. It shows only the words you give it, with no real app, brand or person."
+    },
+    {
+      "q": "Can I change when things happen?",
+      "a": "Yes. timing in clip.json sets the first action, the gap between steps, the delay before each tick and how long the trim and the switch take. A beat that would leave less than 1.2 s of stillness at the end is refused."
     }
   ],
-  "demoPrompt": "/sl-synchronized-action-checklist-motion-clip Create a 9-second 16:9 video for Publishing rhythm. Open with “PUBLISH WITH INTENT”; show the Release rhythm checklist, then “Everything aligned” with READY, and close with “Small checks. Stronger releases.” Keep the dark editorial blocks and synchronized timing, with one acid-lime accent.",
+  "demoPrompt": "/sl-synchronized-action-checklist-motion-clip Make a 16:9 paper clip: the list Before you post (Pick a cover frame, Trim to the best part, Schedule for Saturday) beside a phone showing New post, 7:12, Draft, Choose cover, Caption: Sunrise loop before the town wakes, Clip 0:42, Schedule: Sat 7:30 AM, Post. The phone picks the cover (Cover set), trims the clip to 0:28 and switches the schedule on, each row ticking 0.25 s later; then Draft becomes Scheduled and Post becomes Scheduled · Sat 7:30 AM.",
   "followUpPrompts": [
-    "Change the checklist to a three-step lesson planning workflow while preserving the timing and visual system.",
-    "Make the final hold longer and replace the closing line with \"Small checks. Stronger releases.\""
+    "Render it in 9:16 in the clay palette and keep every word.",
+    "Change the three steps to a recipe-post routine, change the phone's words to match, and keep the beat.",
+    "Use my photo as the cover and set the schedule for Friday 9:00 AM in the row and on the button."
   ],
   "dependencies": [
-    "Node.js 20+",
-    "FFmpeg",
-    "Chromium (npx playwright install chromium)"
+    "Node.js 22+",
+    "FFmpeg with libvpx (ffmpeg and ffprobe on PATH)",
+    "npm packages pinned by package-lock.json (npm ci, about 120 MB): HyperFrames 0.8.164 and puppeteer-core",
+    "Chrome, or Chrome Headless Shell (one-time download of about 100 MB) when the doctor reports that desktop Chrome would crop the picture"
   ],
-  "externalCostNote": "No external services or generation models. Renders locally."
+  "externalCostNote": "Free: renders on your machine with no API key; HyperFrames telemetry and update checks are switched off."
 }

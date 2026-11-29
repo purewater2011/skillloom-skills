@@ -1,0 +1,397 @@
+{
+  "version": 1,
+  "url": "https://tandem.example/",
+  "final_url": "https://tandem.example/",
+  "fetched_at": "2026-10-16T12:00:00Z",
+  "language": "en",
+  "pages": [
+    {
+      "id": "page:0",
+      "url": "https://tandem.example/",
+      "title": "Tandem — AI teammates that finish the work",
+      "page_height_css": 7200,
+      "mobile_page_height_css": 9800,
+      "desktop_fold": {
+        "path": "screens/p0-desktop-fold@2x.png",
+        "dpr": 2,
+        "viewport_css": [
+          1440,
+          900
+        ],
+        "offset_css": [
+          0,
+          0
+        ],
+        "size_px": [
+          2880,
+          1800
+        ]
+      },
+      "desktop_full": [
+        {
+          "path": "screens/p0-desktop-full-0@2x.png",
+          "dpr": 2,
+          "viewport_css": [
+            1440,
+            900
+          ],
+          "offset_css": [
+            0,
+            0
+          ],
+          "size_px": [
+            2880,
+            14400
+          ]
+        }
+      ],
+      "mobile_fold": {
+        "path": "screens/p0-mobile-fold@3x.png",
+        "dpr": 3,
+        "viewport_css": [
+          390,
+          844
+        ],
+        "offset_css": [
+          0,
+          0
+        ],
+        "size_px": [
+          1170,
+          2532
+        ]
+      },
+      "mobile_full": [
+        {
+          "path": "screens/p0-mobile-full-0@3x.png",
+          "dpr": 3,
+          "viewport_css": [
+            390,
+            844
+          ],
+          "offset_css": [
+            0,
+            0
+          ],
+          "size_px": [
+            1170,
+            15999
+          ]
+        },
+        {
+          "path": "screens/p0-mobile-full-1@3x.png",
+          "dpr": 3,
+          "viewport_css": [
+            390,
+            844
+          ],
+          "offset_css": [
+            0,
+            5333
+          ],
+          "size_px": [
+            1170,
+            13401
+          ]
+        }
+      ]
+    }
+  ],
+  "brand": {
+    "name": "Tandem",
+    "logo_candidates": [
+      {
+        "id": "img:logo0",
+        "path": "brand/logo.svg",
+        "kind": "svg",
+        "source": "header > a > svg",
+        "score": 0.93
+      }
+    ],
+    "colors": {
+      "accent": "#4484F4",
+      "accent_candidates": [
+        {
+          "hex": "#4484F4",
+          "where": "button.primary background",
+          "count": 14
+        },
+        {
+          "hex": "#111111",
+          "where": "body color",
+          "count": 220
+        }
+      ],
+      "background": "#FFFFFF",
+      "text": "#111111",
+      "scheme": "light"
+    },
+    "fonts": {
+      "heading": "Inter",
+      "body": "Inter"
+    }
+  },
+  "copy": [
+    {
+      "id": "copy:0",
+      "page": "page:0",
+      "kind": "title",
+      "text": "Tandem — AI teammates that finish the work"
+    },
+    {
+      "id": "copy:1",
+      "page": "page:0",
+      "kind": "h1",
+      "text": "Meet your AI crew"
+    },
+    {
+      "id": "copy:2",
+      "page": "page:0",
+      "kind": "p",
+      "text": "Hand it a task like you would a colleague. It returns with the work done."
+    },
+    {
+      "id": "copy:3",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "Real results, not drafts"
+    },
+    {
+      "id": "copy:4",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "It works inside your tools"
+    },
+    {
+      "id": "copy:5",
+      "page": "page:0",
+      "kind": "p",
+      "text": "Tandem signs in to the apps you already use and works around the clock."
+    },
+    {
+      "id": "copy:6",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "Next time, it runs by itself"
+    },
+    {
+      "id": "copy:7",
+      "page": "page:0",
+      "kind": "p",
+      "text": "Set it on a schedule: every night at 2:00 AM, when a new ticket lands, every Friday at 4:00 PM.",
+      "has_number": true
+    },
+    {
+      "id": "copy:8",
+      "page": "page:0",
+      "kind": "li",
+      "text": "Every night at 2:00 AM — triage the inbox and draft replies in my voice.",
+      "has_number": true
+    },
+    {
+      "id": "copy:9",
+      "page": "page:0",
+      "kind": "li",
+      "text": "When a new ticket lands in the help desk — work the support queue."
+    },
+    {
+      "id": "copy:10",
+      "page": "page:0",
+      "kind": "li",
+      "text": "Every Friday at 4:00 PM — file the expense report.",
+      "has_number": true
+    },
+    {
+      "id": "copy:11",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "Give each teammate a job"
+    },
+    {
+      "id": "copy:12",
+      "page": "page:0",
+      "kind": "li",
+      "text": "Sales Outbound · Talent Scout · Expense Manager · Bug Triage · Chief of Staff"
+    },
+    {
+      "id": "copy:13",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "Tandem for mobile"
+    },
+    {
+      "id": "copy:14",
+      "page": "page:0",
+      "kind": "p",
+      "text": "Your crew, in your pocket. Sign off from anywhere."
+    },
+    {
+      "id": "copy:15",
+      "page": "page:0",
+      "kind": "nav",
+      "text": "Crew · Desktop · Routines · Team · App"
+    },
+    {
+      "id": "copy:16",
+      "page": "page:0",
+      "kind": "meta",
+      "text": "AI teammates that finish the work while you do yours."
+    },
+    {
+      "id": "copy:17",
+      "page": "page:0",
+      "kind": "ui_text",
+      "text": "Inbox sorted · 52 threads · 36 drafts queued · 0 sent",
+      "has_number": true
+    },
+    {
+      "id": "copy:18",
+      "page": "page:0",
+      "kind": "ui_text",
+      "text": "Morning brief is ready · Drafted 36 replies · 4 profiles shortlisted",
+      "has_number": true
+    },
+    {
+      "id": "copy:19",
+      "page": "page:0",
+      "kind": "ui_text",
+      "text": "Report filed · 3 issues reproduced · Agenda drafted · Weekly report: inbox triaged, tickets closed, reports filed",
+      "has_number": true
+    },
+    {
+      "id": "copy:20",
+      "page": "page:0",
+      "kind": "h3",
+      "text": "5 teammates ready to work",
+      "has_number": true
+    },
+    {
+      "id": "copy:21",
+      "page": "page:0",
+      "kind": "p",
+      "text": "Keep your crew free of busywork."
+    },
+    {
+      "id": "copy:22",
+      "page": "page:0",
+      "kind": "p",
+      "text": "You decide what matters. Tandem gives your team focus."
+    },
+    {
+      "id": "copy:23",
+      "page": "page:0",
+      "kind": "p",
+      "text": "Mail. Calendar. Money. Health. All in one place."
+    },
+    {
+      "id": "copy:24",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "Three steps. Done."
+    },
+    {
+      "id": "copy:25",
+      "page": "page:0",
+      "kind": "li",
+      "text": "Pick a teammate · Connect your tools · Set the schedule"
+    },
+    {
+      "id": "copy:26",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "Hand-picked teammates for every job"
+    },
+    {
+      "id": "copy:27",
+      "page": "page:0",
+      "kind": "p",
+      "text": "Ask your agent to install Tandem and connect your inbox."
+    },
+    {
+      "id": "copy:28",
+      "page": "page:0",
+      "kind": "ui_text",
+      "text": "Same thread as last quarter. I already had the context, so I answered without waiting on you."
+    }
+  ],
+  "elements": [
+    {
+      "id": "el:0",
+      "page": "page:0",
+      "role": "input",
+      "text": "Message your crew",
+      "selector": "form textarea",
+      "rect_css": [
+        520,
+        765,
+        620,
+        48
+      ],
+      "rect_css_mobile": null
+    },
+    {
+      "id": "el:1",
+      "page": "page:0",
+      "role": "button",
+      "text": "Send",
+      "selector": "form button[type=submit]",
+      "rect_css": [
+        1105,
+        774,
+        30,
+        30
+      ],
+      "rect_css_mobile": null
+    },
+    {
+      "id": "el:2",
+      "page": "page:0",
+      "role": "card",
+      "text": "Desktop: Sign in to the help desk",
+      "selector": ".task-card",
+      "rect_css": [
+        550,
+        210,
+        640,
+        380
+      ],
+      "rect_css_mobile": null
+    }
+  ],
+  "images": [
+    {
+      "id": "img:0",
+      "page": "page:0",
+      "path": "assets/mascot-a.png",
+      "w": 512,
+      "h": 512,
+      "alt": "crew mascot",
+      "kind": "illustration",
+      "transparent": true
+    },
+    {
+      "id": "img:1",
+      "page": "page:0",
+      "path": "assets/mascot-b.png",
+      "w": 512,
+      "h": 512,
+      "alt": "crew mascot",
+      "kind": "illustration",
+      "transparent": true
+    },
+    {
+      "id": "img:2",
+      "page": "page:0",
+      "path": "assets/mascot-c.png",
+      "w": 512,
+      "h": 512,
+      "alt": "crew mascot",
+      "kind": "illustration",
+      "transparent": true
+    }
+  ],
+  "sections": [],
+  "warnings": [
+    "example fixture: the screenshots, logo and mascots are generated placeholders, not captured from a real site"
+  ]
+}

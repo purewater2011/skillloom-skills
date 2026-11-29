@@ -1,0 +1,167 @@
+{
+  "version": 1,
+  "source": "brief",
+  "url": "https://ordinly.example/",
+  "final_url": "https://ordinly.example/",
+  "fetched_at": "2026-10-17T00:00:00Z",
+  "language": "en",
+  "pages": [],
+  "brand": {
+    "name": "Ordinly",
+    "logo_candidates": [
+      {
+        "id": "img:logo0",
+        "path": "brand/logo.svg",
+        "kind": "svg",
+        "source": "brief: logo.svg",
+        "score": 1
+      }
+    ],
+    "colors": {
+      "accent": "#0E7C66",
+      "accent_candidates": [
+        {
+          "hex": "#0E7C66",
+          "where": "brief",
+          "count": 1
+        }
+      ],
+      "background": "#FFFFFF",
+      "text": "#111111",
+      "scheme": "light"
+    },
+    "fonts": {
+      "heading": "Inter",
+      "body": "Inter"
+    }
+  },
+  "copy": [
+    {
+      "id": "copy:0",
+      "page": "page:0",
+      "kind": "title",
+      "text": "Ordinly — briefs, tasks and feedback in one clear place"
+    },
+    {
+      "id": "copy:1",
+      "page": "page:0",
+      "kind": "h1",
+      "text": "One clear place for the work"
+    },
+    {
+      "id": "copy:2",
+      "page": "page:0",
+      "kind": "p",
+      "text": "Briefs live in docs. Tasks live in chats. Feedback lives in email. Ordinly brings them into one view."
+    },
+    {
+      "id": "copy:3",
+      "page": "page:0",
+      "kind": "p",
+      "text": "The work is moving. Ordinly keeps it in view."
+    },
+    {
+      "id": "copy:4",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "Start from the brief"
+    },
+    {
+      "id": "copy:5",
+      "page": "page:0",
+      "kind": "p",
+      "text": "Write the brief once. Ordinly turns it into tasks with owners and dates."
+    },
+    {
+      "id": "copy:6",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "The whole project, in view"
+    },
+    {
+      "id": "copy:7",
+      "page": "page:0",
+      "kind": "p",
+      "text": "One board shows what is planned, in progress, in review and done."
+    },
+    {
+      "id": "copy:8",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "Feedback where the work is"
+    },
+    {
+      "id": "copy:9",
+      "page": "page:0",
+      "kind": "p",
+      "text": "Comments land on the exact page, line or frame, and close when they are resolved."
+    },
+    {
+      "id": "copy:10",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "Ready when you are"
+    },
+    {
+      "id": "copy:11",
+      "page": "page:0",
+      "kind": "p",
+      "text": "A launch checklist keeps every step in sight until the last one is done."
+    },
+    {
+      "id": "copy:12",
+      "page": "page:0",
+      "kind": "nav",
+      "text": "Brief · Board · Review · Launch · Reports · Settings"
+    },
+    {
+      "id": "copy:13",
+      "page": "page:0",
+      "kind": "p",
+      "text": "Make room for what matters."
+    },
+    {
+      "id": "copy:14",
+      "page": "page:0",
+      "kind": "li",
+      "text": "Brief. Plan. Review. Ship."
+    },
+    {
+      "id": "copy:15",
+      "page": "page:0",
+      "kind": "ui_text",
+      "text": "Spring launch: landing page, announcement email, social posts, launch review"
+    },
+    {
+      "id": "copy:16",
+      "page": "page:0",
+      "kind": "ui_text",
+      "text": "Spring launch board: Planned · In progress · In review · Done"
+    },
+    {
+      "id": "copy:17",
+      "page": "page:0",
+      "kind": "ui_text",
+      "text": "Landing page · Can we shorten the headline? · Maya: Done, see version 3. · Approved for launch. · Reply",
+      "has_number": true
+    },
+    {
+      "id": "copy:18",
+      "page": "page:0",
+      "kind": "ui_text",
+      "text": "Brief approved · Tasks assigned · Feedback resolved · Ready to ship · Every step done"
+    },
+    {
+      "id": "copy:19",
+      "page": "page:0",
+      "kind": "meta",
+      "text": "Ordinly is a fictional product. This brief exists to demonstrate the skill and contains no real company data."
+    }
+  ],
+  "elements": [],
+  "images": [],
+  "sections": [],
+  "warnings": [
+    "written from a product brief, not crawled: there are no screenshots, so use rebuilt UI (ui_shot source.kind \"rebuilt\") instead of screenshot ui_shots, montages and device shots"
+  ]
+}

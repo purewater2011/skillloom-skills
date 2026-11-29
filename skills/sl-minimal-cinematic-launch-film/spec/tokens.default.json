@@ -1,0 +1,282 @@
+{
+  "_note": "Design values in 1080p (1920x1080) logical pixels. basis: measured = calibrated by measurement against the target look; suggested = recommended value, set by eye.",
+  "canvas": {
+    "porcelain_neutral": {
+      "value": "#F5F5F5",
+      "basis": "measured: median of corners and centre"
+    },
+    "porcelain_warm": {
+      "value": "#F4F1E9",
+      "basis": "measured: used when the brand is warm"
+    },
+    "dot_grid": {
+      "dot_px": 2,
+      "gap_px": 24,
+      "color": "rgba(0,0,0,0.05)",
+      "basis": "suggested: very faint dot grid on a light background; spacing estimated from the grid"
+    }
+  },
+  "dark": {
+    "center": {
+      "value": "#131319",
+      "basis": "measured"
+    },
+    "edge": {
+      "value": "#080A0C",
+      "basis": "measured"
+    },
+    "gradient": "radial-gradient(ellipse 70% 60% at 50% 50%, #131319 0%, #080A0C 100%)"
+  },
+  "text": {
+    "ink": {
+      "value": "#242424",
+      "basis": "measured: statement lines"
+    },
+    "ink_warm": {
+      "value": "#141414",
+      "basis": "measured: statement lines (warm background)"
+    },
+    "pre_reveal": {
+      "value": "#BDBDBD",
+      "basis": "suggested: grey of a word as it first appears; transitions to ink within about 0.3s"
+    },
+    "on_dark": {
+      "value": "#FCFCFC",
+      "basis": "measured"
+    }
+  },
+  "accent": {
+    "default": {
+      "value": "#4484F4",
+      "basis": "measured: in practice the brand accent from research"
+    },
+    "example_warm": {
+      "value": "#E4947C",
+      "basis": "measured: lead word in a divider shot"
+    },
+    "on_dark_rule": "Raise OKLCH lightness to >= 0.70 (colours already that light stay unchanged), e.g. #4484F4 → #669DF8; #E4947C unchanged",
+    "on_dark_measured_p2": {
+      "value": "#669DF8",
+      "basis": "measured: divider shot"
+    }
+  },
+  "divider": {
+    "list_colors": {
+      "focus": "#FCFCFC",
+      "d1": "#747474",
+      "d2": "#3C3C44",
+      "d3": "#2C2C2C",
+      "basis": "measured"
+    },
+    "lead_x": {
+      "value": 312,
+      "basis": "measured: computed from the group-centring rule; do not hard-code"
+    },
+    "list_x": {
+      "value": 816,
+      "basis": "measured"
+    },
+    "focus_baseline_y": {
+      "value": 585,
+      "basis": "measured"
+    },
+    "pitch_px": {
+      "value": 200,
+      "basis": "measured: 275/475/676/875"
+    },
+    "font_px": {
+      "value": 148,
+      "basis": "measured: cap height about 107px / 0.727"
+    },
+    "visible_rows": "Centred on the focus row; rows above and below are shown up to the frame edge; rows with d≥2 get data-qa=decor",
+    "layout_rule": "The whole group (lead width + 200px + width of the longest word in the list) is horizontally centred; focus-row baseline y=585",
+    "gap_px": {
+      "value": 200,
+      "basis": "measured"
+    },
+    "scroll": "Scroll to this chapter's word: crossing n slots takes min(0.25n, 0.5)s, power3.out, upward or downward; list order comes from storyboard.divider_list"
+  },
+  "type": {
+    "family_latin": "Inter (OFL, variable weight, with font-optical-sizing enabled)",
+    "family_cjk": "Noto Sans SC (OFL); Smiley Sans is optional for large text",
+    "weight_regular": 400,
+    "weight_medium": 500,
+    "weight_semibold": 600,
+    "statement_px": {
+      "value": 90,
+      "basis": "measured: cap height 66px; line pitch 109px"
+    },
+    "statement_line_height": {
+      "value": 1.2,
+      "basis": "measured"
+    },
+    "statement_large_px": {
+      "value": 144,
+      "basis": "measured: after the omt line settles"
+    },
+    "hero_word_px": {
+      "value": 480,
+      "basis": "measured: cap height about 353px"
+    },
+    "omt_big_px": {
+      "value": 440,
+      "basis": "measured"
+    },
+    "intro_line_px": {
+      "value": 120,
+      "basis": "measured: line height 117px (including descenders)"
+    },
+    "plate_title_px": {
+      "value": 146,
+      "basis": "measured: line height 110px (no descenders); text-block centre y≈470"
+    },
+    "broll_caption_px": {
+      "value": 104,
+      "basis": "measured: line height 98px (including descenders)"
+    },
+    "broll_caption_x": {
+      "value": 153,
+      "basis": "measured"
+    },
+    "broll_line_pitch_px": {
+      "value": 122,
+      "basis": "measured"
+    },
+    "pill_px": {
+      "value": 96,
+      "basis": "measured: pill about 968x174"
+    },
+    "card_text_px": {
+      "value": 28,
+      "basis": "suggested"
+    },
+    "tagline_px": {
+      "value": 36,
+      "basis": "suggested"
+    },
+    "min_px": 28,
+    "plate_cards_title_px": {
+      "value": 96,
+      "basis": "suggested: top title in a glass-card shot"
+    }
+  },
+  "glass": {
+    "fill": "rgba(255,255,255,0.72)",
+    "measured_fill_on_sky": {
+      "value": "#ECF4FC",
+      "basis": "measured: dominant card colour"
+    },
+    "backdrop": "blur(24px) saturate(1.4)",
+    "border": "1px solid rgba(255,255,255,0.6)",
+    "radius_px": 28,
+    "shadow": "0 20px 60px rgba(16,24,40,0.18)",
+    "text": {
+      "value": "#1C1C24",
+      "basis": "measured"
+    },
+    "stack_back_layers": "2 layers, offset 10px, opacity 0.5 / 0.3",
+    "pair_flow_card_px": {
+      "value": [
+        650,
+        335
+      ],
+      "basis": "measured (re-checked)"
+    }
+  },
+  "pill": {
+    "height_px": 174,
+    "radius_px": 87,
+    "padding_x_px": 64,
+    "light_fill": "#FFFFFF",
+    "dark_fill": "#111111",
+    "shadow": "0 10px 30px rgba(0,0,0,0.12)",
+    "tilt_deg": -8,
+    "basis": "measured: black pill x=476-1443, y=453-626"
+  },
+  "motion": {
+    "cut_rule": "Shot start = ceil(beat_time * fps) / fps (measured cuts land 0-1 frames after the beat)",
+    "word_stagger_s": {
+      "value": 0.125,
+      "basis": "measured: interval between consecutive words"
+    },
+    "word_in_s": 0.3,
+    "word_in_from": {
+      "y_px": 12,
+      "blur_px": 6,
+      "color": "pre_reveal",
+      "opacity": 0
+    },
+    "line_recentering": "Chain of back-to-back fromTo tweens on the line container's x: each segment lasts one word interval (linear), the last segment 0.3s power2.out; no overlap",
+    "hero_punch": {
+      "from_scale": 1.15,
+      "from_blur_px": 12,
+      "in_s": 0.15,
+      "shrink_s": 0.35,
+      "shrink_ease": "expo.inOut"
+    },
+    "divider_scroll": {
+      "s": 0.25,
+      "ease": "power3.out",
+      "basis": "measured: scrolls up one slot in about 0.25 s"
+    },
+    "omt_in": {
+      "from_x_px": 300,
+      "from_blur_px": 20,
+      "s": 0.25,
+      "settle_s": 0.35,
+      "rest_delay_s": 0.25
+    },
+    "pushin_ease": "sine.inOut",
+    "plate_drift": {
+      "scale_from": 1.0,
+      "scale_to": 1.06,
+      "ease": "none"
+    },
+    "card_in": {
+      "y_px": 40,
+      "blur_px": 8,
+      "s": 0.4,
+      "stagger_s": 0.15,
+      "ease": "power3.out"
+    },
+    "card_swap": {
+      "s": 0.35,
+      "y_px": -8
+    },
+    "spring": {
+      "stiffness": 180,
+      "damping": 14,
+      "mass": 1
+    },
+    "burst_stagger_s": 0.03,
+    "float": {
+      "amp_px": 6,
+      "period_s": 2.6
+    },
+    "draw_on_s": 0.4,
+    "type_text_cps": 32,
+    "accent_rule": "An accent word goes straight from the pre_reveal grey to the accent colour, timed with its own word-by-word reveal rather than after the whole line has finished",
+    "cold_open": {
+      "logo": "rotateY 90°→0, 0.35s, power2.out",
+      "name": "colour #5A5A60 → #FCFCFC, 0.4s, 0.15s later than the logo",
+      "end": "first beat at or after 1.6s"
+    },
+    "fromTo_only": "All tweens are fromTo, with no overlap on the same property; do not change state with tl.call/onComplete",
+    "camera_interp": "Interpolate in (cx, cy, log S) space"
+  },
+  "audio": {
+    "target_lufs": -16,
+    "true_peak_dbtp": -1.0,
+    "sample_rate": 48000,
+    "aac_kbps": 192,
+    "preprocess_true_peak_dbtp": -1.5
+  },
+  "render": {
+    "fps": 30,
+    "pix_fmt": "yuv420p",
+    "crf": 16,
+    "quality_note": "Pass --crf 16 explicitly; do not rely on --quality preset names (the documented presets are only draft/standard/high)",
+    "2k_rule": "Render at 4K first, then downscale to 2560x1440 with lanczos",
+    "strict_flags": "--no-best-effort --strict"
+  }
+}

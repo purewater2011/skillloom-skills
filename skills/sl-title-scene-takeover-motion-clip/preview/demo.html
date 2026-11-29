@@ -7,10 +7,15 @@
 <!--
   Composition engine (SkillLoom video kit).
   - Stage: 1280x720. Safe area: 72px on every side.
+  - Layout anchor: top-left (the a-* class on .stage). It decides where the content
+    block sits and where the progress rail runs. Keep it: it is this skill's page geometry.
   - Timeline: every scene is <section class="scene" data-start data-duration> and every animation is a
     CSS animation whose delay is an absolute time on the film's clock. No JS timers, no network.
   - <html data-duration> must equal the sum of scene durations. scripts/render.mjs reads it.
   - Ease family: expo (cubic-bezier(.16,1,.3,1)). Scene transition: wipe.
+  - Scene visibility (@keyframes sc*): a scene is on stage from its own first frame and exits only
+    after the next one has started, so a cut is an overlap and never a blank frame. Its animation
+    must stay fill-mode "forwards" — "both" would show every scene from the first frame of the film.
 -->
 <style>
 :root {
@@ -37,6 +42,49 @@ body { display: grid; place-items: center; }
 .progress { position: absolute; left: 72px; right: 72px; bottom: 34px; height: 3px; background: color-mix(in srgb, var(--fg) 12%, transparent); border-radius: 3px; overflow: hidden; }
 .progress i { display: block; height: 100%; background: var(--accent); transform-origin: left; animation: grow 9s linear 0s both; }
 .scene { position: absolute; inset: 0; padding: 72px; display: flex; align-items: center; justify-content: center; opacity: 0; will-change: opacity, transform; }
+/* Layout anchor axis. The stage carries one a-* class; it moves the content block inside the stage
+   without ever eating into the 72px safe area. Every anchor but a-center widens the padding
+   on one slack edge, leaving a 920px content column -- wider than the
+   widest fixed element on stage (the 900px device window). a-center is the historical centered box.
+   The two band anchors occupy the two corners the other anchors leave empty (top-band = the top-right
+   920px column, bottom-band = the bottom-left one): until this was done they only set
+   align-items, which is a no-op for the 4 scene kinds whose root is height:100%, so the anchor
+   changed nothing at all for a card-, bars- or fan-led film. */
+.a-top-left .scene { padding: 72px 288px 72px 72px; align-items: flex-start; justify-content: flex-start; }
+.a-left-column .scene { padding: 72px 288px 72px 72px; align-items: center; justify-content: flex-start; }
+.a-bottom-right .scene { padding: 72px 72px 72px 288px; align-items: flex-end; justify-content: flex-end; }
+.a-top-band .scene { padding: 72px 72px 72px 288px; align-items: flex-start; justify-content: flex-end; }
+.a-bottom-band .scene { padding: 72px 288px 72px 72px; align-items: flex-end; justify-content: flex-start; }
+/* The band anchors' vertical pin cannot reach a scene whose root is height:100%, so for those kinds
+   it is re-applied one level in, on the property that centres the block inside that root. The root
+   keeps its 576px height, so percentage-positioned satellites (the card's ghosts, the fan's
+   lanes, the bar labels) keep their geometry. Scoped to the two bands on purpose: the three side
+   anchors already change geometry through the column width and are left exactly as they were. */
+.a-top-band .scene > .k-card { align-items: flex-start; } .a-bottom-band .scene > .k-card { align-items: flex-end; }
+.a-top-band .scene > .k-fan { align-content: flex-start; } .a-bottom-band .scene > .k-fan { align-content: flex-end; }
+.a-top-band .scene > .k-trace { align-content: flex-start; } .a-bottom-band .scene > .k-trace { align-content: flex-end; }
+.a-top-band .scene > .k-bars { justify-content: flex-start; } .a-bottom-band .scene > .k-bars { justify-content: flex-end; }
+/* Scenes that lay themselves out in absolute pixels (every mechanism kind, computed off the
+   1136x576 safe box), bleed past the stage by design (marquee, layered) or carry a fixed
+   satellite larger than their own text box (counter's 520px ring) keep the canonical centred box
+   under every anchor -- re-anchoring them would crop their own geometry. */
+.stage .scene.s-grid, .stage .scene.s-quadrant, .stage .scene.s-columns, .stage .scene.s-funnel,
+.stage .scene.s-routing, .stage .scene.s-reveal, .stage .scene.s-scan, .stage .scene.s-marquee,
+.stage .scene.s-layered, .stage .scene.s-counter { padding: 72px; align-items: center; justify-content: center; }
+/* Stage chrome follows the anchor, so films made mostly of mechanism scenes still read differently. */
+.a-top-left .progress, .a-bottom-right .progress, .a-bottom-band .progress { top: 34px; bottom: auto; }
+.a-left-column .progress { left: auto; right: 34px; top: 72px; bottom: 72px; width: 3px; height: auto; }
+.a-left-column .progress i { transform-origin: top; animation-name: growY; }
+.a-top-left .ambient:not(.two) { left: -300px; top: auto; bottom: -340px; }
+.a-top-left .ambient.two { left: auto; right: -280px; top: -320px; bottom: auto; }
+.a-bottom-right .ambient:not(.two) { left: auto; right: -260px; top: -300px; bottom: auto; }
+.a-bottom-right .ambient.two { left: -320px; right: auto; top: auto; bottom: -380px; }
+.a-left-column .ambient:not(.two) { left: -220px; top: 110px; bottom: auto; }
+.a-left-column .ambient.two { left: auto; right: -340px; top: auto; bottom: 60px; }
+.a-top-band .ambient:not(.two) { left: -260px; top: auto; bottom: -340px; }
+.a-top-band .ambient.two { left: 300px; right: auto; top: -440px; bottom: auto; }
+.a-bottom-band .ambient:not(.two) { left: auto; right: -300px; top: -260px; bottom: auto; }
+.a-bottom-band .ambient.two { left: 240px; right: auto; top: auto; bottom: -440px; }
 .display { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-case); letter-spacing: var(--tracking); line-height: 1.02; }
 .big { font-size: calc(96px * var(--type-scale)); max-width: 15ch; overflow-wrap: anywhere; }
 .mid { font-size: calc(54px * var(--type-scale)); max-width: 20ch; overflow-wrap: anywhere; }
@@ -70,6 +118,15 @@ body { display: grid; place-items: center; }
 .metric { margin-top: calc(26px * var(--space)); font-family: var(--font-display); font-weight: var(--display-weight); font-size: 64px; color: var(--accent); letter-spacing: var(--tracking); }
 .ghost-card { position: absolute; width: 640px; height: 360px; border-radius: var(--radius); border: 1px solid var(--rule); background: color-mix(in srgb, var(--surface) 70%, transparent); z-index: 1; }
 .ghost-a { transform: rotate(-4deg); left: 18%; top: 22%; } .ghost-b { right: 14%; bottom: 16%; }
+/* The ghosts are positioned against .k-card, which keeps its full height under a band anchor, so
+   they do not follow the card the band pins to an edge -- measured, the card moved up to 146px while
+   both ghosts moved 0, leaving the stack dangling in open space. Re-anchor them to the edge the card
+   is pinned to. These offsets are the smallest that keep the rotated 640x360 outlines, whose bounding
+   box grows to 425px, clear of the 72px safe margin at either end. */
+.a-top-band .k-card .ghost-a { top: 60px; bottom: auto; }
+.a-top-band .k-card .ghost-b { top: 28px; bottom: auto; }
+.a-bottom-band .k-card .ghost-a { top: auto; bottom: 60px; }
+.a-bottom-band .k-card .ghost-b { top: auto; bottom: 28px; }
 .k-card .ghost-a.pop { animation-name: popTiltA; } .k-card .ghost-b.pop { animation-name: popTiltB; }
 @keyframes popTiltA { from { opacity: 0; transform: translateY(60px) rotate(-4deg); } to { opacity: .7; transform: rotate(-6deg); } }
 @keyframes popTiltB { from { opacity: 0; transform: translateY(60px) rotate(3deg); } to { opacity: .5; transform: rotate(5deg); } }
@@ -133,22 +190,68 @@ body { display: grid; place-items: center; }
 .cursor { position: absolute; width: 26px; height: 26px; border-radius: 50%; border: 3px solid var(--fg); background: color-mix(in srgb, var(--bg) 60%, transparent); left: 70%; top: 80%; animation: cursor 2s cubic-bezier(.16,1,.3,1) both; }
 @keyframes cursor { from { left: 80%; top: 90%; opacity: 0; } 30% { opacity: 1; } to { left: 46%; top: 28%; opacity: 1; } }
 /* end */
+/* icons + gradient sweep */
+.k-icons { width: 100%; }
+.icon-row { position: relative; display: flex; gap: calc(28px * var(--space)); margin-top: calc(40px * var(--space)); overflow: hidden; padding: 18px 0; }
+.icon-item { display: grid; justify-items: center; gap: 14px; flex: 1; }
+.icon-item .icon-tile { width: 112px; height: 112px; display: grid; place-items: center; border-radius: calc(var(--radius) + 6px); background: var(--surface); border: var(--border); color: var(--accent); }
+.icon-item b { font-size: 26px; letter-spacing: var(--tracking); }
+.icon-sweep { position: absolute; inset: 0 auto 0 0; width: 34%; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--accent) 40%, transparent), color-mix(in srgb, var(--accent-2) 55%, transparent), transparent); mix-blend-mode: multiply; animation-name: sweepX; animation-timing-function: linear; animation-fill-mode: both; }
+@keyframes sweepX { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+/* fan-out */
+.k-fan { width: 100%; height: 100%; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 28px; }
+.fan-source, .fan-step, .fan-out { background: var(--surface); border: var(--border); border-radius: var(--radius); padding: 18px 22px; font-size: 26px; font-weight: 700; white-space: nowrap; }
+.fan-source { background: var(--accent); color: var(--bg); }
+.fan-chain { display: flex; align-items: center; gap: 12px; }
+.fan-arrow { width: 28px; height: 3px; background: var(--fg); opacity: .5; }
+.fan-split { position: relative; height: 560px; }
+.fan-split svg { position: absolute; inset: 0 auto 0 0; width: 45%; height: 100%; }
+.lane { fill: none; stroke: var(--accent); stroke-width: 4; stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw .9s cubic-bezier(.16,1,.3,1) both; }
+.fan-out { position: absolute; left: 47%; transform: translateY(-50%); }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+/* region map */
+.k-map { width: 100%; }
+.map-body { display: grid; grid-template-columns: 1.5fr 1fr; gap: 36px; align-items: center; margin-top: calc(28px * var(--space)); }
+.region { display: grid; grid-template-columns: repeat(var(--cols), 1fr); gap: 12px; padding: 22px; border: 3px solid var(--fg); border-radius: calc(var(--radius) + 10px); background: var(--surface); }
+.zone { position: relative; padding: 22px 16px 18px 40px; border: 1px dashed color-mix(in srgb, var(--fg) 40%, transparent); border-radius: var(--radius); font-size: 22px; font-weight: 600; }
+.zone .hub { position: absolute; left: 14px; top: 50%; width: 14px; height: 14px; margin-top: -7px; border-radius: 50%; background: var(--muted); }
+.zone.hot { background: color-mix(in srgb, var(--accent) 22%, var(--surface)); border-style: solid; border-color: var(--accent); }
+.zone.hot .hub { background: var(--accent); box-shadow: 0 0 0 8px color-mix(in srgb, var(--accent) 25%, transparent); }
+.callout { display: flex; align-items: center; gap: 0; }
+.callout-line { display: block; width: 90px; height: 3px; background: var(--accent); transform-origin: left; animation: grow .6s both; }
+.callout-box { border: 3px solid var(--accent); border-radius: var(--radius); padding: 18px 22px; display: grid; gap: 6px; background: var(--bg); }
+.callout-box small { font-size: 20px; color: var(--muted); }
+.callout-box strong { font-size: 44px; font-family: var(--font-display); }
+/* trace */
+.k-trace { width: 100%; height: 100%; display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+.trace-svg { width: 100%; max-height: 520px; }
+.trace-ghost { fill: none; stroke: color-mix(in srgb, var(--fg) 14%, transparent); stroke-width: 6; stroke-dasharray: 8 10; }
+.trace-line { fill: none; stroke: var(--accent); stroke-width: 10; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 100; stroke-dashoffset: 100; animation-name: traceDraw, traceHide, traceDraw; animation-timing-function: ease-in-out, ease-in-out, ease-in-out; animation-fill-mode: forwards, forwards, forwards; }
+@keyframes traceDraw { from { stroke-dashoffset: 100; opacity: 1; } to { stroke-dashoffset: 0; opacity: 1; } }
+@keyframes traceHide { from { opacity: 1; } to { opacity: .12; stroke-dashoffset: 0; } }
+.trace-steps { margin: 24px 0 0; padding-left: 34px; display: grid; gap: 14px; font-size: 28px; }
+/* layered title behind subject */
+.k-layered { position: relative; width: 100%; height: 100%; display: grid; place-items: center; }
+.layer-title { position: absolute; top: 50%; left: 0; right: 0; transform: translateY(-58%); text-align: center; font-size: 200px; line-height: .9; white-space: nowrap; color: var(--fg); animation-name: passBehind; animation-timing-function: linear; animation-fill-mode: both; z-index: 1; }
+@keyframes passBehind { from { transform: translate(18%, -58%); } to { transform: translate(-18%, -58%); } }
+.layer-subject { position: relative; z-index: 2; width: 380px; height: 380px; }
+.layer-caption { position: absolute; bottom: 40px; left: 0; right: 0; margin: 0 auto; max-width: 80%; text-align: center; z-index: 3; }
 .k-end { text-align: center; display: grid; justify-items: center; }
 .mark { width: 110px; height: 110px; border-radius: var(--radius); background: var(--accent); display: grid; place-items: center; margin-bottom: calc(34px * var(--space)); box-shadow: var(--shadow); }
 .mark span { width: 40px; height: 40px; border-radius: 50%; background: var(--bg); }
 .brand { font-size: calc(92px * var(--type-scale)); }
 .k-end .sub { margin-left: auto; margin-right: auto; }
-@keyframes sc0 { 0% { clip-path:inset(0 0 0 100%) } 13.333% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 86.667% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:0;clip-path:inset(0 0 0 0) } }
-@keyframes sc1 { 0% { clip-path:inset(0 0 0 100%) } 14% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 86% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:0;clip-path:inset(0 0 0 0) } }
-@keyframes sc2 { 0% { clip-path:inset(0 0 0 100%) } 13.913% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 86.087% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:0;clip-path:inset(0 0 0 0) } }
-@keyframes sc3 { 0% { clip-path:inset(0 0 0 100%) } 14% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } }
+@keyframes sc0 { 0% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 88.235% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:1;clip-path:inset(0 0 0 100%) } }
+@keyframes sc1 { 0% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 87.719% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:1;clip-path:inset(0 0 0 100%) } }
+@keyframes sc2 { 0% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 87.786% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:1;clip-path:inset(0 0 0 100%) } }
+@keyframes sc3 { 0% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } 100% { opacity:1;transform:none;clip-path:inset(0 0 0 0) } }
 </style>
 </head>
 <body>
-<div class="stage" id="stage">
+<div class="stage a-top-left" id="stage">
   <div class="ambient"></div><div class="ambient two"></div>
 
-  <section class="scene s-title" data-kind="title" data-start="0" data-duration="2.4" style="animation:sc0 2.4s cubic-bezier(.16,1,.3,1) 0s both">
+  <section class="scene s-title" data-kind="title" data-start="0" data-duration="2.4" style="animation:sc0 2.72s linear 0s forwards">
   <div class="k-title">
     <div class="eyebrow-bar" style="animation-delay:0.05s"></div>
     <h1 class="display big"><span class="w" style="animation-delay:0.12s">CLEARER</span> <span class="w" style="animation-delay:0.21s">THINKING</span></h1>
@@ -157,11 +260,11 @@ body { display: grid; place-items: center; }
   </div>
   </section>
 
-  <section class="scene s-words" data-kind="words" data-start="2.4" data-duration="2.1" style="animation:sc1 2.1s cubic-bezier(.16,1,.3,1) 2.4s both">
-  <div class="k-words" style="--wsize:146px"><div class="word" style="animation-delay:2.5s">NOTICE</div><div class="word" style="animation-delay:2.92s">NAME</div><div class="word last" style="animation-delay:3.34s">CHOOSE</div></div>
+  <section class="scene s-words" data-kind="words" data-start="2.4" data-duration="2.1" style="animation:sc1 2.394s linear 2.4s forwards">
+  <div class="k-words" style="--wsize:150px"><div class="word" style="animation-delay:2.5s">NOTICE</div><div class="word" style="animation-delay:2.92s">NAME</div><div class="word last" style="animation-delay:3.34s">CHOOSE</div></div>
   </section>
 
-  <section class="scene s-card" data-kind="card" data-start="4.5" data-duration="2.3" style="animation:sc2 2.3s cubic-bezier(.16,1,.3,1) 4.5s both">
+  <section class="scene s-card" data-kind="card" data-start="4.5" data-duration="2.3" style="animation:sc2 2.62s linear 4.5s forwards">
   <div class="k-card">
     <div class="card pop" style="animation-delay:4.55s">
       <div class="card-top"><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="chip">A</span></div>
@@ -174,7 +277,7 @@ body { display: grid; place-items: center; }
   </div>
   </section>
 
-  <section class="scene s-end" data-kind="end" data-start="6.8" data-duration="2.2" style="animation:sc3 2.2s cubic-bezier(.16,1,.3,1) 6.8s both">
+  <section class="scene s-end" data-kind="end" data-start="6.8" data-duration="2.2" style="animation:sc3 2.2s linear 6.8s forwards">
   <div class="k-end">
     <div class="mark pop" style="animation-delay:6.85s"><span></span></div>
     <div class="brand display"><span class="w" style="animation-delay:7s">CLEARER</span> <span class="w" style="animation-delay:7.08s">THINKING</span></div>

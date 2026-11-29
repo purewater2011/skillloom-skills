@@ -1,0 +1,21 @@
+{
+  "name": "minimal-cinematic-launch-film",
+  "version": "2.0.2",
+  "private": true,
+  "type": "module",
+  "description": "Launch film pipeline: product site or brief -> storyboard.json -> HyperFrames composition -> 16:9 MP4",
+  "license": "SEE LICENSE IN references/third-party-notices.md",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "doctor": "node scripts/doctor.mjs"
+  },
+  "dependencies": {
+    "ajv": "8.20.0",
+    "ajv-formats": "3.0.1",
+    "gsap": "3.15.0",
+    "hyperframes": "0.8.164",
+    "lucide-static": "0.460.0",
+    "playwright-core": "1.64.1",
+    "roughjs": "4.6.6"
+  }
+}

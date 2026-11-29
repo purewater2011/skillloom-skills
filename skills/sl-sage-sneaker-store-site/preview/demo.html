@@ -55,7 +55,6 @@ p{margin:0}
 .nav-toggle{display:none;margin-left:auto;background:none;border:var(--border-strong);border-radius:var(--radius);width:42px;height:42px;color:var(--fg)}
 .hero{position:relative;overflow:hidden;padding-block:calc(96px * var(--space)) calc(88px * var(--space))}
 .hero .wrap{position:relative;z-index:1}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
 .hero-copy{display:grid;gap:22px;align-content:start}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:6px}
 .feature{padding:calc(26px * var(--space));display:grid;gap:12px;align-content:start}
@@ -88,9 +87,9 @@ p{margin:0}
 .footer a:hover{opacity:1;color:var(--accent)}
 .legal{margin-top:44px;padding-top:20px;border-top:1px solid var(--rule);font-size:.85rem;color:var(--muted)}
 .block-label{width:min(1160px,100% - 40px);margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.block-stage{border-radius:calc(var(--radius) + 10px);width:min(1220px,100% - 24px);margin-inline:auto;background:var(--bg);border:1px solid var(--rule);overflow:hidden}
+.block-stage{width:min(1220px,100% - 24px);margin-inline:auto;background:var(--bg);overflow:hidden}
 .block-stage .section{padding-block:calc(72px * var(--space))}
-@media (max-width:900px){.hero-grid,.news{grid-template-columns:1fr}
+@media (max-width:900px){.news{grid-template-columns:1fr}
 .g3{grid-template-columns:repeat(2,minmax(0,1fr))}
 .footer-grid{grid-template-columns:1fr 1fr}
 .footer-grid > :first-child{grid-column:1/-1}
@@ -113,16 +112,13 @@ html,body{overflow-x:clip}
 @keyframes drift{to{background-position:380px 190px,-300px 420px}}
 @keyframes float{to{transform:translate(18px,-22px) rotate(25deg)}}
 @keyframes sheen{to{background-position:-150% 0}}
-.img-slot{margin:0;position:relative;display:grid;place-items:center;align-content:center;gap:10px;min-height:180px;aspect-ratio:4/3;border-radius:var(--radius);border:1.5px dashed color-mix(in srgb,var(--fg) 30%,transparent);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--accent) 10%,var(--surface)) 0 14px,color-mix(in srgb,var(--accent) 4%,var(--surface)) 14px 28px);color:var(--muted);text-align:center;padding:16px;overflow:hidden}
+.img-slot{margin:0;position:relative;display:grid;place-items:center;align-content:center;gap:10px;min-height:180px;aspect-ratio:4/3;border-radius:var(--radius);border:1.5px dashed color-mix(in srgb,var(--fg) 30%,transparent);background:color-mix(in srgb,var(--accent) 7%,var(--surface));color:var(--muted);text-align:center;padding:16px;overflow:hidden}
 .img-slot figcaption{font-size:.8rem;letter-spacing:.04em;max-width:26ch;color:var(--fg);opacity:.75}
 .img-slot svg{color:var(--accent)}
-.hv-slots{display:grid;gap:14px}
-.hv-slots-3{grid-template-columns:repeat(3,1fr)}
-.hv-slots-3 .img-slot{aspect-ratio:3/4;min-height:0}
 .tile-art .img-slot{border-radius:0;border-width:0 0 1.5px 0;aspect-ratio:4/3;min-height:0}
-@media (max-width:900px){.hv-slots-3{grid-template-columns:repeat(2,1fr)}
-.hv-slots-3 .img-slot:nth-child(3){display:none}
-}
+.wish{margin-top:10px;min-height:38px;font-size:.85rem}
+.wish[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.hero-solo{max-width:760px}
 body{ background-image: linear-gradient(#53633266 1px, transparent 1px), linear-gradient(90deg, #53633266 1px, transparent 1px); background-size: 48px 48px; }
 
 </style>
@@ -137,9 +133,9 @@ body{ background-image: linear-gradient(#53633266 1px, transparent 1px), linear-
   </div>
 </header>
 <main id="main">
-<section class="hero split" id="split" aria-label="Introduction"><div class="wrap"><div class="hero-grid"><div class="hero-copy"><span class="eyebrow">Sample collection / No. 01</span><h1>The Vale Runner</h1><p class="lede">A light, grounded sneaker for the long way home. Sample price $118. Moss, Chalk, and Ink.</p><div class="hero-actions"><a class="btn btn-primary" href="#main">Shop the Vale</a><a class="btn btn-ghost" href="#split">View all styles</a></div></div><div class="hv-slots hv-slots-3"><figure class="img-slot" role="img" aria-label="Image placeholder: Product photo 1"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><figcaption>Product photo 1</figcaption></figure><figure class="img-slot" role="img" aria-label="Image placeholder: Product photo 2"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><figcaption>Product photo 2</figcaption></figure><figure class="img-slot" role="img" aria-label="Image placeholder: Product photo 3"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><figcaption>Product photo 3</figcaption></figure></div></div></div></section>
+<section class="hero split" id="split" aria-label="Introduction"><div class="wrap"><div class="hero-solo"><div class="hero-copy"><span class="eyebrow">Sample collection / No. 01</span><h1>The Vale Runner</h1><p class="lede">A light, grounded sneaker for the long way home. Sample price $118. Moss, Chalk, and Ink.</p><div class="hero-actions"><a class="btn btn-primary" href="#main">Shop the Vale</a><a class="btn btn-ghost" href="#split">View all styles</a></div></div></div></div></section>
 <section class="section" id="work"><div class="wrap"><div class="sec-head"><h2>The collection / sample products</h2></div>
-<div class="grid g2"><article class="card tile"><div class="tile-art"><figure class="img-slot" role="img" aria-label="Image placeholder: Product photo: Vale Runner"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><figcaption>Product photo: Vale Runner</figcaption></figure></div><div class="tile-body"><h3>Vale Runner</h3><small>Moss · $118 · 3 colors</small></div></article><article class="card tile"><div class="tile-art"><figure class="img-slot" role="img" aria-label="Image placeholder: Product photo: Field Low"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><figcaption>Product photo: Field Low</figcaption></figure></div><div class="tile-body"><h3>Field Low</h3><small>Chalk · $104 · 2 colors</small></div></article><article class="card tile"><div class="tile-art"><figure class="img-slot" role="img" aria-label="Image placeholder: Product photo: Arc Court"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><figcaption>Product photo: Arc Court</figcaption></figure></div><div class="tile-body"><h3>Arc Court</h3><small>Ink · $112 · 3 colors</small></div></article><article class="card tile"><div class="tile-art"><figure class="img-slot" role="img" aria-label="Image placeholder: Product photo: Daybreak Slip"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/></svg><figcaption>Product photo: Daybreak Slip</figcaption></figure></div><div class="tile-body"><h3>Daybreak Slip</h3><small>Clay · $96 · 2 colors</small></div></article></div></div></section>
+<div class="grid g2"><article class="card tile"><div class="tile-art"><figure class="img-slot"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236b7280%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2210%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m21%2016-5-5-9%209%22%2F%3E%3C%2Fsvg%3E" alt="Placeholder image: Product photo: Vale Runner" width="28" height="28"><figcaption>Product photo: Vale Runner</figcaption></figure></div><div class="tile-body"><h3>Vale Runner</h3><small>Moss · $118 · 3 colors</small><button class="btn btn-ghost wish" type="button" aria-pressed="false" aria-label="Save Vale Runner to wishlist">Save to wishlist</button></div></article><article class="card tile"><div class="tile-art"><figure class="img-slot"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236b7280%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2210%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m21%2016-5-5-9%209%22%2F%3E%3C%2Fsvg%3E" alt="Placeholder image: Product photo: Field Low" width="28" height="28"><figcaption>Product photo: Field Low</figcaption></figure></div><div class="tile-body"><h3>Field Low</h3><small>Chalk · $104 · 2 colors</small><button class="btn btn-ghost wish" type="button" aria-pressed="false" aria-label="Save Field Low to wishlist">Save to wishlist</button></div></article><article class="card tile"><div class="tile-art"><figure class="img-slot"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236b7280%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2210%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m21%2016-5-5-9%209%22%2F%3E%3C%2Fsvg%3E" alt="Placeholder image: Product photo: Arc Court" width="28" height="28"><figcaption>Product photo: Arc Court</figcaption></figure></div><div class="tile-body"><h3>Arc Court</h3><small>Ink · $112 · 3 colors</small><button class="btn btn-ghost wish" type="button" aria-pressed="false" aria-label="Save Arc Court to wishlist">Save to wishlist</button></div></article><article class="card tile"><div class="tile-art"><figure class="img-slot"><img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236b7280%22%20stroke-width%3D%221.5%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%224%22%20width%3D%2218%22%20height%3D%2216%22%20rx%3D%222%22%2F%3E%3Ccircle%20cx%3D%229%22%20cy%3D%2210%22%20r%3D%222%22%2F%3E%3Cpath%20d%3D%22m21%2016-5-5-9%209%22%2F%3E%3C%2Fsvg%3E" alt="Placeholder image: Product photo: Daybreak Slip" width="28" height="28"><figcaption>Product photo: Daybreak Slip</figcaption></figure></div><div class="tile-body"><h3>Daybreak Slip</h3><small>Clay · $96 · 2 colors</small><button class="btn btn-ghost wish" type="button" aria-pressed="false" aria-label="Save Daybreak Slip to wishlist">Save to wishlist</button></div></article></div></div></section>
 <section class="section" id="features"><div class="wrap"><div class="sec-head"><h2>Considered from sole to lace</h2></div>
 <div class="grid g3"><article class="card feature"><span class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 9 5-9 5-9-5 9-5z"/><path d="m3 13 9 5 9-5"/></svg></span><h3>Cushioned underfoot</h3><p>Sample specification: a removable foam footbed adds comfort without bulk.</p></article><article class="card feature"><span class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-9 6-14 15-14 0 9-5 15-14 15"/><path d="M5 19c3-4 6-6 9-7"/></svg></span><h3>Textured canvas</h3><p>Sample specification: a woven upper gives the shoe structure and a soft finish.</p></article><article class="card feature"><span class="icon-tile"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3z"/><path d="m9 12 2 2 4-4"/></svg></span><h3>Everyday grip</h3><p>Sample specification: a patterned rubber outsole is intended for pavement.</p></article></div></div></section>
 <section class="section" id="sample-vale-details"><div class="wrap"><div class="sec-head"><h2>Sample Vale details</h2></div>
@@ -149,17 +145,32 @@ body{ background-image: linear-gradient(#53633266 1px, transparent 1px), linear-
 <section class="section" id="faq"><div class="wrap"><div class="sec-head"><h2>Good to know</h2></div>
 <div class="faq-list"><details open><summary>How does the Vale Runner fit?</summary><p>Sample fit note: standard width. Confirm measurements against a verified size chart before ordering.</p></details><details><summary>Can I remove the footbed?</summary><p>The sample Vale specification includes a removable footbed; verify this before publication.</p></details><details><summary>When will my order ship?</summary><p>Shipping times depend on the seller and carrier. Add the store's verified dispatch policy before launch.</p></details><details><summary>What is the return window?</summary><p>Add the seller's verified return window, item-condition requirements, and instructions before accepting orders.</p></details></div></div></section>
 <section class="section" id="first-look-what"><div class="wrap"><div class="card news"><div style="display:grid;gap:10px"><h2>First look at what's next</h2><p class="muted">Get new color releases and restock notices from Sage Steps.</p></div>
-<form action="mailto:hello@example.com" method="post" enctype="text/plain" aria-label="Newsletter"><label class="sr-only" for="news-email">Email address</label><input id="news-email" type="email" placeholder="Email address" autocomplete="email"><button class="btn btn-primary" type="submit">Join the list</button></form></div></div></section>
+<form action="mailto:hello@sagesteps.example" method="post" enctype="text/plain" aria-label="Newsletter"><label class="sr-only" for="news-email">Email address</label><input id="news-email" type="email" placeholder="Email address" autocomplete="email"><button class="btn btn-primary" type="submit">Join the list</button></form></div></div></section>
 </main>
 <footer class="footer"><div class="wrap"><div class="footer-grid"><div><a class="brand" href="#top"><span class="brand-mark" aria-hidden="true"></span>Sage Steps</a></div>
-<div class="footer-col"><h3>Shop</h3><ul><li><a href="#top">All sneakers</a></li><li><a href="#split">Vale Runner</a></li><li><a href="#top">Size guide</a></li></ul></div><div class="footer-col"><h3>Help</h3><ul><li><a href="#top">Shipping</a></li><li><a href="#top">Returns</a></li><li><a href="mailto:hello@example.com">Contact</a></li></ul></div><div class="footer-col"><h3>About</h3><ul><li><a href="#split">Our story</a></li><li><a href="#top">Materials</a></li><li><a href="#work">Journal</a></li></ul></div></div>
+<div class="footer-col"><h3>Shop</h3><ul><li><a href="#top">All sneakers</a></li><li><a href="#split">Vale Runner</a></li><li><a href="#top">Size guide</a></li></ul></div><div class="footer-col"><h3>Help</h3><ul><li><a href="#top">Shipping</a></li><li><a href="#top">Returns</a></li><li><a href="mailto:hello@sagesteps.example">Contact</a></li></ul></div><div class="footer-col"><h3>About</h3><ul><li><a href="#split">Our story</a></li><li><a href="#top">Materials</a></li><li><a href="#work">Journal</a></li></ul></div></div>
 <p class="legal">© Sage Steps. Sample catalog and policies; verify before publication.</p></div></footer>
 <script>
 document.querySelectorAll(".nav-toggle").forEach(function (b) {
-  b.addEventListener("click", function () {
-    var nav = b.closest(".nav");
-    var open = nav.classList.toggle("open");
+  var nav = b.closest(".nav");
+  function set(open) {
+    nav.classList.toggle("open", open);
     b.setAttribute("aria-expanded", open ? "true" : "false");
+  }
+  b.addEventListener("click", function () { set(!nav.classList.contains("open")); });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && nav.classList.contains("open")) { set(false); b.focus(); }
+  });
+  document.addEventListener("click", function (e) {
+    if (nav.classList.contains("open") && !nav.contains(e.target)) set(false);
+  });
+});
+</script><script>
+document.querySelectorAll(".wish").forEach(function (b) {
+  b.addEventListener("click", function () {
+    var on = b.getAttribute("aria-pressed") !== "true";
+    b.setAttribute("aria-pressed", on ? "true" : "false");
+    b.textContent = on ? "Saved" : "Save to wishlist";
   });
 });
 </script>

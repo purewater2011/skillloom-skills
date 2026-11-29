@@ -1,0 +1,304 @@
+{
+  "version": 1,
+  "meta": {
+    "product": "Ordinly",
+    "source_url": "https://ordinly.example/",
+    "language": "en",
+    "target_seconds": 80,
+    "resolution": "1080p",
+    "fps": 30,
+    "seed": 11
+  },
+  "brand": {
+    "accent": "#0E7C66",
+    "canvas": "porcelain-neutral",
+    "logo": "research:brand/logo.svg",
+    "wordmark": "Ordinly",
+    "tagline": {"text": "One clear place for the work", "accent": ["clear place"], "source_ids": ["copy:1"]}
+  },
+  "music": {"source": "none", "virtual_bpm": 112},
+  "divider_list": ["Brief", "Board", "Review", "Launch", "Reports", "Settings"],
+  "chapters": [
+    {
+      "id": "brief",
+      "word": "Brief",
+      "pillar": "Start from the brief: tasks, owners and dates come from it",
+      "source_ids": ["copy:4", "copy:5", "copy:12"]
+    },
+    {
+      "id": "board",
+      "word": "Board",
+      "pillar": "The whole project on one board",
+      "source_ids": ["copy:6", "copy:7", "copy:12"]
+    },
+    {
+      "id": "review",
+      "word": "Review",
+      "pillar": "Feedback sits on the work and closes when resolved",
+      "source_ids": ["copy:8", "copy:9", "copy:12"]
+    },
+    {
+      "id": "launch",
+      "word": "Launch",
+      "pillar": "A launch checklist keeps every step in sight",
+      "source_ids": ["copy:10", "copy:11", "copy:12"]
+    }
+  ],
+  "media": [
+    {
+      "id": "plate-board",
+      "kind": "plate",
+      "out": "media:plates/board.png",
+      "params": {"aspect": "16:9"},
+      "prompt": "Wide cinematic still of a calm, sunlit studio wall with soft green and warm yellow paper shapes arranged on a precise grid, shallow depth of field, lots of empty space in the centre for a headline, no text, no people, no logos"
+    },
+    {
+      "id": "plate-review",
+      "kind": "plate",
+      "out": "media:plates/review.png",
+      "params": {"aspect": "16:9"},
+      "prompt": "Wide cinematic still of layered translucent sheets of paper in deep teal light with a few warm highlights, gentle haze, minimal and abstract, empty centre for cards, no text, no people, no logos"
+    },
+    {
+      "id": "plate-launch",
+      "kind": "plate",
+      "out": "media:plates/launch.png",
+      "params": {"aspect": "16:9"},
+      "prompt": "Wide cinematic still of a quiet horizon at dawn seen through a large window, deep green shadows and a warm yellow glow, very minimal, empty centre for cards, no text, no people, no logos"
+    }
+  ],
+  "shots": [
+    {"id": "o01", "type": "cold_open", "name": "Ordinly", "logo": "research:brand/logo-light.svg"},
+    {
+      "id": "o02",
+      "type": "statement",
+      "beats": 6,
+      "lines": [
+        {"text": "Briefs in docs.", "source_ids": ["copy:2"]},
+        {"text": "Tasks in chats.", "source_ids": ["copy:2"]},
+        {"text": "Feedback in email.", "accent": ["email."], "source_ids": ["copy:2"]}
+      ]
+    },
+    {
+      "id": "o04",
+      "type": "intro_line",
+      "beats": 3,
+      "with_logo": true,
+      "line": {"text": "Introducing Ordinly", "style_word": true}
+    },
+    {
+      "id": "o05",
+      "type": "hero_word",
+      "beats": 5,
+      "word": "Meet",
+      "then": {"text": "Meet one clear place", "accent": ["one clear place"], "source_ids": ["copy:1"]}
+    },
+    {"id": "o06", "type": "divider", "beats": 3, "chapter": "brief", "lead": "Your"},
+    {
+      "id": "o07",
+      "type": "ui_shot",
+      "beats": 10,
+      "chapter": "brief",
+      "source": {
+        "kind": "rebuilt",
+        "component": "prompt_box",
+        "data": {"label": "Start from the brief", "text": ""},
+        "source_ids": ["copy:4"]
+      },
+      "background": "porcelain",
+      "camera": [
+        {"at_beat": 0, "rect": [240, 120, 1440, 810]},
+        {"at_beat": 5, "rect": [400, 200, 1120, 630], "duration_beats": 3, "ease": "sine.inOut"}
+      ],
+      "overlays": [
+        {
+          "kind": "type_text",
+          "at_beat": 1,
+          "rect": [420, 520, 1080, 80],
+          "text": "Spring launch: landing page, email, social posts",
+          "source_ids": ["copy:15"],
+          "cover": "#FFFFFF"
+        }
+      ]
+    },
+    {
+      "id": "o09",
+      "type": "statement",
+      "beats": 6,
+      "chapter": "brief",
+      "lines": [
+        {"text": "Write the brief once.", "source_ids": ["copy:5"]},
+        {"text": "Tasks, owners and dates.", "accent": ["owners and dates."], "source_ids": ["copy:5"]}
+      ]
+    },
+    {
+      "id": "o08",
+      "type": "ui_shot",
+      "beats": 8,
+      "chapter": "brief",
+      "source": {
+        "kind": "rebuilt",
+        "component": "checklist",
+        "data": {
+          "title": "Spring launch",
+          "items": [
+            {"text": "Landing page", "done_at_beat": 2},
+            {"text": "Announcement email", "done_at_beat": 3},
+            {"text": "Social posts", "done_at_beat": 4},
+            {"text": "Launch review", "done_at_beat": 5}
+          ]
+        },
+        "source_ids": ["copy:15"]
+      },
+      "background": "brand_gradient",
+      "camera": [
+        {"at_beat": 0, "rect": [160, 90, 1600, 900]},
+        {"at_beat": 1, "rect": [380, 212, 1160, 656], "duration_beats": 2, "ease": "power2.inOut"}
+      ]
+    },
+    {"id": "o10", "type": "divider", "beats": 3, "chapter": "board", "lead": "Your"},
+    {
+      "id": "o11",
+      "type": "ui_shot",
+      "beats": 10,
+      "chapter": "board",
+      "source": {
+        "kind": "rebuilt",
+        "component": "dashboard",
+        "data": {
+          "title": "Spring launch board",
+          "bars": [3, 5, 4, 6, 8, 9],
+          "rows": ["Planned", "In progress", "In review", "Done"]
+        },
+        "source_ids": ["copy:16"]
+      },
+      "background": "porcelain",
+      "camera": [
+        {"at_beat": 0, "rect": [160, 90, 1600, 900]},
+        {"at_beat": 5, "rect": [920, 376, 760, 428], "duration_beats": 3, "ease": "power2.inOut"}
+      ]
+    },
+    {
+      "id": "o03",
+      "type": "statement",
+      "beats": 4,
+      "size": "large",
+      "lines": [{"text": "The work is moving.", "accent": ["moving."], "source_ids": ["copy:3"]}],
+      "chapter": "board"
+    },
+    {
+      "id": "o12",
+      "type": "plate_title",
+      "beats": 4,
+      "chapter": "board",
+      "plate": "media:plates/board.png",
+      "title": {"text": "The whole project, in view", "source_ids": ["copy:6"]}
+    },
+    {
+      "id": "o13",
+      "type": "icon_statement",
+      "beats": 5,
+      "chapter": "board",
+      "icons": ["builtin:icon/file-text", "builtin:icon/list-checks", "builtin:icon/message-square", "builtin:icon/rocket"],
+      "line": {"text": "Brief. Plan. Review. Ship.", "accent": ["Plan."], "source_ids": ["copy:14"]}
+    },
+    {"id": "o14", "type": "divider", "beats": 3, "chapter": "review", "lead": "Your"},
+    {
+      "id": "o15",
+      "type": "ui_shot",
+      "beats": 12,
+      "chapter": "review",
+      "source": {
+        "kind": "rebuilt",
+        "component": "chat",
+        "data": {
+          "title": "Landing page",
+          "sidebar": [
+            {"name": "Landing page", "preview": "Can we shorten the headline?"},
+            {"name": "Spring launch", "preview": "Approved for launch."}
+          ],
+          "messages": [
+            {"from": "user", "text": "Can we shorten the headline?"},
+            {"from": "agent", "name": "Maya", "text": "Done, see version 3.", "status": "done"},
+            {"from": "user", "text": "Approved for launch."}
+          ],
+          "input_placeholder": "Reply"
+        },
+        "source_ids": ["copy:17", "copy:15"]
+      },
+      "background": "porcelain",
+      "camera": [
+        {"at_beat": 0, "rect": [160, 90, 1600, 900]},
+        {"at_beat": 6, "rect": [697, 153, 967, 544], "duration_beats": 3, "ease": "sine.inOut"}
+      ]
+    },
+    {
+      "id": "o16",
+      "type": "plate_cards",
+      "beats": 8,
+      "chapter": "review",
+      "plate": "media:plates/review.png",
+      "title": {"text": "Feedback where the work is", "source_ids": ["copy:8"]},
+      "layout": "list",
+      "cards": [
+        {"text": "On the exact page", "source_ids": ["copy:9"]},
+        {"text": "On the line", "source_ids": ["copy:9"]},
+        {"text": "On the frame", "source_ids": ["copy:9"]}
+      ]
+    },
+    {
+      "id": "o17",
+      "type": "statement",
+      "beats": 5,
+      "chapter": "review",
+      "lines": [
+        {"text": "Comments close", "source_ids": ["copy:9"]},
+        {"text": "when they are resolved.", "accent": ["resolved."], "source_ids": ["copy:9"]}
+      ]
+    },
+    {"id": "o18", "type": "divider", "beats": 3, "chapter": "launch", "lead": "Your"},
+    {
+      "id": "o19",
+      "type": "plate_cards",
+      "beats": 8,
+      "chapter": "launch",
+      "plate": "media:plates/launch.png",
+      "title": {"text": "Ready when you are", "source_ids": ["copy:10"]},
+      "layout": "checklist",
+      "cards": [
+        {"text": "Brief approved", "source_ids": ["copy:18"]},
+        {"text": "Tasks assigned", "source_ids": ["copy:18"]},
+        {"text": "Feedback resolved", "source_ids": ["copy:18"]},
+        {"text": "Ready to ship", "source_ids": ["copy:18"]}
+      ]
+    },
+    {
+      "id": "o20",
+      "type": "ui_shot",
+      "beats": 8,
+      "chapter": "launch",
+      "source": {
+        "kind": "rebuilt",
+        "component": "task_card",
+        "data": {"title": "Spring launch", "subtitle": "Every step done", "status_label": "Ready to ship"},
+        "source_ids": ["copy:18", "copy:15"]
+      },
+      "background": "brand_gradient",
+      "camera": [
+        {"at_beat": 0, "rect": [160, 90, 1600, 900]},
+        {"at_beat": 4, "rect": [360, 250, 1200, 675], "duration_beats": 3, "ease": "sine.inOut"}
+      ]
+    },
+    {
+      "id": "o22",
+      "type": "statement",
+      "beats": 6,
+      "size": "large",
+      "lines": [
+        {"text": "Make room for", "source_ids": ["copy:13"]},
+        {"text": "what matters.", "accent": ["what matters."], "source_ids": ["copy:13"]}
+      ]
+    },
+    {"id": "o23", "type": "end_card", "beats": 24}
+  ]
+}

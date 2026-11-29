@@ -1,0 +1,1286 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "launch-film/storyboard.schema.json",
+  "title": "Launch film storyboard (v1)",
+  "description": "Storyboard written by the host agent and compiled by build.mjs into a HyperFrames composition. All durations are in beats; actions inside a shot use at_beat, a shot-relative beat position (may be fractional).",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "meta",
+    "brand",
+    "music",
+    "chapters",
+    "shots"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "meta": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "product",
+        "source_url",
+        "language",
+        "target_seconds",
+        "resolution"
+      ],
+      "properties": {
+        "product": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "source_url": {
+          "type": "string",
+          "format": "uri"
+        },
+        "language": {
+          "type": "string",
+          "description": "BCP-47 tag, e.g. en, zh-CN, ja.",
+          "minLength": 2
+        },
+        "target_seconds": {
+          "type": "number",
+          "minimum": 20,
+          "maximum": 180,
+          "description": "Default 80. validate --production limits production films to 45–90; set long_form: true only when the user explicitly asks for a longer film (limit 120); short test films may go as low as 20."
+        },
+        "resolution": {
+          "enum": [
+            "1080p",
+            "2k",
+            "4k"
+          ]
+        },
+        "fps": {
+          "const": 30,
+          "default": 30
+        },
+        "seed": {
+          "type": "integer",
+          "minimum": 0,
+          "default": 1,
+          "description": "Seed for every randomised layout (burst, float), so builds are reproducible."
+        },
+        "concept_edit": {
+          "type": "boolean",
+          "default": false,
+          "description": "true when the product shown is not the user's own: the end card gets a \"Concept edit\" badge."
+        },
+        "long_form": {
+          "type": "boolean",
+          "default": false,
+          "description": "Set true only when the user explicitly asks for a film longer than 90 s: raises the --production limit from 90 to 120 (also pass --max-seconds 120 when validating the rendered MP4)."
+        }
+      }
+    },
+    "brand": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accent",
+        "logo",
+        "wordmark"
+      ],
+      "properties": {
+        "accent": {
+          "$ref": "#/$defs/hex"
+        },
+        "accent_on_dark": {
+          "$ref": "#/$defs/hex",
+          "description": "Accent used on the dark canvas (cold open, dividers). Default: the accent with its OKLCH lightness raised to at least 0.70 (already light accents stay as they are)."
+        },
+        "ink": {
+          "$ref": "#/$defs/hex",
+          "default": "#242424"
+        },
+        "canvas": {
+          "enum": [
+            "porcelain-neutral",
+            "porcelain-warm"
+          ],
+          "default": "porcelain-neutral"
+        },
+        "logo": {
+          "$ref": "#/$defs/assetRef"
+        },
+        "wordmark": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "tagline": {
+          "$ref": "#/$defs/text"
+        },
+        "fonts": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "latin": {
+              "type": "string",
+              "default": "Inter"
+            },
+            "cjk": {
+              "type": "string",
+              "default": "Noto Sans SC"
+            }
+          }
+        }
+      }
+    },
+    "music": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "source"
+      ],
+      "properties": {
+        "source": {
+          "enum": [
+            "generated",
+            "user",
+            "none"
+          ]
+        },
+        "path": {
+          "$ref": "#/$defs/assetRef",
+          "description": "user: the user's own track (user:/research:/media:). generated: may be omitted, in which case the out of the kind=music job in the media section is used; if given, it must be a media: ref equal to that job's out. File existence is checked by validate --stage build."
+        },
+        "bpm_hint": {
+          "type": "number",
+          "minimum": 70,
+          "maximum": 180
+        },
+        "virtual_bpm": {
+          "type": "number",
+          "minimum": 70,
+          "maximum": 180,
+          "default": 120,
+          "description": "Virtual beat grid used when source=none."
+        },
+        "beat_offset": {
+          "enum": [
+            0,
+            0.5
+          ],
+          "default": 0,
+          "description": "Manual beat-phase correction: set 0.5 when beat detection locks onto the off-beat."
+        },
+        "phrase_align": {
+          "type": "boolean",
+          "description": "Nudge the end card by −3…+7 beats (never below 12) so the film ends on an 8-beat phrase of the music. Default: on when there is music (source user / generated), off without music (source none). The build prints every change; skipped with a warning when the music is too short."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "user"
+              }
+            },
+            "required": [
+              "source"
+            ]
+          },
+          "then": {
+            "required": [
+              "path"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "source": {
+                "const": "generated"
+              }
+            },
+            "required": [
+              "source",
+              "path"
+            ]
+          },
+          "then": {
+            "properties": {
+              "path": {
+                "pattern": "^media:.+"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "chapters": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 6,
+      "description": "3-5 pillars (selling points) plus an optional surprise chapter (is_surprise=true, must be last).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "word",
+          "pillar",
+          "source_ids"
+        ],
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/id"
+          },
+          "word": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 12,
+            "description": "This chapter's entry in the divider-shot word list; one word (2-4 characters in Chinese)."
+          },
+          "pillar": {
+            "type": "string",
+            "maxLength": 160,
+            "description": "The selling point this chapter proves, in one sentence."
+          },
+          "is_surprise": {
+            "type": "boolean",
+            "default": false
+          },
+          "source_ids": {
+            "$ref": "#/$defs/sourceIds"
+          }
+        }
+      }
+    },
+    "shots": {
+      "type": "array",
+      "minItems": 8,
+      "maxItems": 48,
+      "items": {
+        "$ref": "#/$defs/shot"
+      }
+    },
+    "divider_list": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 8,
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 12
+      },
+      "description": "Fixed order of the divider-shot word list (usually the order of the site's navigation or feature areas). Defaults to chapters order. Every chapter's word must be in the list."
+    },
+    "media": {
+      "type": "array",
+      "maxItems": 24,
+      "items": {
+        "$ref": "#/$defs/mediaJob"
+      },
+      "description": "Assets to generate, with their prompts. plan-media reads only this section; every media:<path> referenced in the storyboard must have a matching out here, or be supplied by the user."
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{0,31}$"
+    },
+    "hex": {
+      "type": "string",
+      "pattern": "^#[0-9A-Fa-f]{6}$"
+    },
+    "assetRef": {
+      "type": "string",
+      "description": "Where a file comes from: research:<path under research/> (screens/…, images/imgN.*, brand/logoN.*, as listed in research.json) · media:<path under media/> (generated or user-provided plates, b-roll, music: media[].out) · builtin:icon/<lucide icon name> (icons only, e.g. builtin:icon/bot) · builtin:placeholder/plate.png | builtin:placeholder/broll.mp4 · user:<absolute path> (the user's own file). See references/scene-catalog.md, \"Asset references\".",
+      "pattern": "^(research|media|builtin|user):.+"
+    },
+    "sourceIds": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "pattern": "^(copy|el|img|page):[A-Za-z0-9_.-]+$"
+      },
+      "description": "Points into research.json: copy fragments (copy:N), elements (el:N), images (img:N) or pages (page:N)."
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 90
+        },
+        "accent": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Substrings to set in the accent colour; each must appear verbatim in text."
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "style_word": {
+          "type": "boolean",
+          "default": false,
+          "description": "true for pure style phrases (New, Introducing, One More Thing, etc.), which may omit source_ids."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "source_ids"
+          ]
+        },
+        {
+          "properties": {
+            "style_word": {
+              "const": true
+            }
+          },
+          "required": [
+            "style_word"
+          ]
+        }
+      ]
+    },
+    "rect": {
+      "type": "array",
+      "description": "[x, y, w, h]. The coordinate space is set by the field that references it: screenshot = that screenshot's own device pixels; rebuilt component / canvas = 1920×1080 logical pixels.",
+      "items": {
+        "type": "number",
+        "minimum": 0
+      },
+      "minItems": 4,
+      "maxItems": 4
+    },
+    "annotation": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "target",
+        "at_beat"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "strike",
+            "circle",
+            "squiggle",
+            "superscript"
+          ]
+        },
+        "target": {
+          "type": "string",
+          "description": "The substring being annotated; it must appear in that line's text."
+        },
+        "at_beat": {
+          "type": "number",
+          "minimum": 0
+        }
+      }
+    },
+    "cameraKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at_beat"
+      ],
+      "properties": {
+        "at_beat": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rect": {
+          "$ref": "#/$defs/rect",
+          "description": "Region to frame, in the source's own pixels: screenshot device px (x_px = (x_css - offset_css.x) × dpr, from research.json), or the 1920×1080 canvas for rebuilt UI. Use `target` instead to let the build compute it."
+        },
+        "target": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/targetId"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "$ref": "#/$defs/targetId"
+              }
+            }
+          ],
+          "description": "Screenshot sources only: frame these research items (their union) instead of a hand-measured rect. The build converts rect_css to screenshot px, adds `pad`, never zooms past S = 2 (smaller targets get more context) and keeps the rect inside the screenshot. `node scripts/rect.mjs` prints the resulting rect and a framing preview."
+        },
+        "pad": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 400,
+          "default": 24,
+          "description": "With `target`: breathing room around the items, in CSS px (multiplied by the screenshot's dpr)."
+        },
+        "ease": {
+          "enum": [
+            "sine.inOut",
+            "power2.inOut",
+            "power3.out",
+            "expo.inOut"
+          ],
+          "default": "sine.inOut"
+        },
+        "duration_beats": {
+          "type": "number",
+          "minimum": 0.25,
+          "default": 2
+        }
+      },
+      "description": "A camera key frames `rect` (or the research items in `target`). The frame shows the source region centred on the rect's centre, of size 1920/S × 1080/S source px, where S = min(1600/w, 900/h): a 16:9 rect gets a 10% margin on every side, a narrower or taller rect shows more along its long axis. `at_beat` is when the move to this key starts.",
+      "oneOf": [
+        {
+          "required": [
+            "rect"
+          ]
+        },
+        {
+          "required": [
+            "target"
+          ]
+        }
+      ]
+    },
+    "cursorKey": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "at_beat"
+      ],
+      "properties": {
+        "at_beat": {
+          "type": "number",
+          "minimum": 0
+        },
+        "target": {
+          "type": "string",
+          "description": "el:N, copy:N or sec:N (a research item on the screenshot's page; screenshot sources only) or rect:x,y,w,h in the source's own pixels (screenshot device px, or canvas px for rebuilt UI). The cursor moves to the centre."
+        },
+        "click": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "overlay": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "at_beat"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "type_text",
+            "highlight",
+            "badge"
+          ]
+        },
+        "at_beat": {
+          "type": "number",
+          "minimum": 0
+        },
+        "rect": {
+          "$ref": "#/$defs/rect",
+          "description": "Same coordinates as the shot's camera rect: screenshot device px, or canvas px for rebuilt UI."
+        },
+        "target": {
+          "type": "string",
+          "description": "Instead of `rect`: el:N, copy:N or sec:N (a research item on the screenshot's page) or rect:x,y,w,h."
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "chars_per_second": {
+          "type": "number",
+          "minimum": 10,
+          "maximum": 60,
+          "default": 32
+        },
+        "cover": {
+          "$ref": "#/$defs/hex",
+          "description": "type_text only: before typing, cover the placeholder text already in the screenshot with a rounded block of this colour."
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIds",
+          "description": "Source of the type_text / badge text."
+        },
+        "concept": {
+          "$ref": "#/$defs/concept"
+        },
+        "expand": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 200,
+          "default": 0,
+          "description": "highlight only: gap between the target and the outline, in rect units (screenshot px). Default: about 8 px on a 1080p frame at the camera scale of that moment, reduced on each side where a neighbouring research item (el:N / copy:N, e.g. the line above) is closer, so the outline neither bites the first and last letters nor runs over the next line. 0 hugs the target."
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "required": [
+              "text"
+            ]
+          },
+          "then": {
+            "anyOf": [
+              {
+                "required": [
+                  "source_ids"
+                ]
+              },
+              {
+                "properties": {
+                  "concept": {
+                    "const": true
+                  }
+                },
+                "required": [
+                  "concept"
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    },
+    "card": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "icon": {
+          "type": "string",
+          "description": "builtin:icon/<lucide icon name> (e.g. builtin:icon/zap) or an image: research:images/imgN.png, research:brand/logoN.svg, media:…, user:<absolute path>. Drawn by: pair_flow left cards, list rows (instead of the dot), checklist rows (after the check), stat (before the label). Ignored (validate warns) on pair_flow right cards."
+        },
+        "dot": {
+          "$ref": "#/$defs/hex",
+          "description": "Dot colour for pair_flow right cards and list rows without an icon. Ignored (validate warns) elsewhere."
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "stat layout: small heading above the value."
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "value": {
+          "type": "string",
+          "maxLength": 12,
+          "description": "stat layout: the big number, quoted verbatim from source_ids."
+        },
+        "source_ids": {
+          "$ref": "#/$defs/sourceIds"
+        },
+        "concept": {
+          "$ref": "#/$defs/concept"
+        },
+        "bars": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "label",
+              "value"
+            ],
+            "properties": {
+              "label": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 24
+              },
+              "value": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12
+              }
+            }
+          },
+          "description": "stat layout only: a breakdown drawn as labelled bars whose lengths are proportional to the values. Values must be numbers in one unit (\"12\", \"45%\", \"$12\", \"1.2k\"), quoted verbatim from source_ids. Without `bars` the card reads them from `text` when it is a list such as \"Sales 12 · Talent 9\". Values that are not comparable (mixed units, not numbers) draw no bars: bars never decorate."
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "source_ids"
+          ]
+        },
+        {
+          "properties": {
+            "concept": {
+              "const": true
+            }
+          },
+          "required": [
+            "concept"
+          ]
+        }
+      ]
+    },
+    "shotBase": {
+      "type": "object",
+      "required": [
+        "id",
+        "type"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "type": {
+          "type": "string"
+        },
+        "beats": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64,
+          "description": "Shot length in beats. Leave out for cold_open: it always runs from 0 to the first beat at or after 1.6s."
+        },
+        "chapter": {
+          "$ref": "#/$defs/id"
+        },
+        "transition_in": {
+          "enum": [
+            "cut",
+            "crossfade",
+            "continue"
+          ],
+          "default": "cut"
+        },
+        "notes": {
+          "type": "string"
+        }
+      }
+    },
+    "shot": {
+      "allOf": [
+        {
+          "$ref": "#/$defs/shotBase"
+        }
+      ],
+      "oneOf": [
+        {
+          "properties": {
+            "type": {
+              "const": "cold_open"
+            },
+            "name": {
+              "type": "string"
+            },
+            "logo": {
+              "$ref": "#/$defs/assetRef"
+            }
+          },
+          "required": [
+            "type"
+          ],
+          "not": {
+            "required": [
+              "beats"
+            ]
+          }
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "intro_line"
+            },
+            "line": {
+              "$ref": "#/$defs/text"
+            },
+            "with_logo": {
+              "type": "boolean",
+              "default": true
+            }
+          },
+          "required": [
+            "type",
+            "line",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "hero_word"
+            },
+            "word": {
+              "type": "string",
+              "maxLength": 12
+            },
+            "then": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "type",
+            "word",
+            "then",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "statement"
+            },
+            "lines": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            },
+            "inline_image": {
+              "$ref": "#/$defs/assetRef"
+            },
+            "inline_image_after": {
+              "type": "string"
+            },
+            "annotations": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/annotation"
+              }
+            },
+            "size": {
+              "enum": [
+                "normal",
+                "large"
+              ],
+              "default": "normal"
+            }
+          },
+          "required": [
+            "type",
+            "lines",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "divider"
+            },
+            "lead": {
+              "type": "string",
+              "default": "New",
+              "maxLength": 8
+            }
+          },
+          "required": [
+            "type",
+            "chapter",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "ui_shot"
+            },
+            "source": {
+              "oneOf": [
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "image"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "screenshot"
+                    },
+                    "image": {
+                      "$ref": "#/$defs/assetRef"
+                    },
+                    "frame": {
+                      "enum": [
+                        "window",
+                        "browser",
+                        "none"
+                      ],
+                      "default": "window"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "kind",
+                    "component",
+                    "data"
+                  ],
+                  "properties": {
+                    "kind": {
+                      "const": "rebuilt"
+                    },
+                    "component": {
+                      "enum": [
+                        "chat",
+                        "checklist",
+                        "task_card",
+                        "dashboard",
+                        "agent_list",
+                        "prompt_box"
+                      ]
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "Component data; the format is in references/scene-catalog.md. Pure numeric arrays (e.g. dashboard.bars) show no numbers on screen and are exempt from the source check."
+                    },
+                    "source_ids": {
+                      "$ref": "#/$defs/sourceIds",
+                      "description": "Sources for every on-screen string in data; every number in those strings must appear verbatim in these copy items."
+                    },
+                    "concept": {
+                      "$ref": "#/$defs/concept"
+                    }
+                  },
+                  "anyOf": [
+                    {
+                      "required": [
+                        "source_ids"
+                      ]
+                    },
+                    {
+                      "properties": {
+                        "concept": {
+                          "const": true
+                        }
+                      },
+                      "required": [
+                        "concept"
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            "background": {
+              "enum": [
+                "porcelain",
+                "brand_gradient",
+                "dark"
+              ],
+              "default": "porcelain"
+            },
+            "camera": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/cameraKey"
+              },
+              "description": "rect coordinate space: for source.kind=screenshot, that screenshot's own device pixels (origin top-left, range = size_px in research); for source.kind=rebuilt, 1920×1080 canvas logical pixels."
+            },
+            "cursor": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/cursorKey"
+              },
+              "description": "Coordinates of a rect: target use the same space as camera; el:N is converted to screenshot pixels by the build."
+            },
+            "overlays": {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/overlay"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "source",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "plate_title"
+            },
+            "plate": {
+              "$ref": "#/$defs/assetRef"
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "type",
+            "plate",
+            "title",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "plate_cards"
+            },
+            "plate": {
+              "$ref": "#/$defs/assetRef"
+            },
+            "title": {
+              "$ref": "#/$defs/text"
+            },
+            "layout": {
+              "enum": [
+                "pair_flow",
+                "list",
+                "stat",
+                "checklist"
+              ]
+            },
+            "cards": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "items": {
+                "$ref": "#/$defs/card"
+              }
+            },
+            "swaps": {
+              "type": "array",
+              "maxItems": 3,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "at_beat",
+                  "cards"
+                ],
+                "properties": {
+                  "at_beat": {
+                    "type": "number",
+                    "minimum": 1
+                  },
+                  "cards": {
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/card"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "type",
+            "plate",
+            "title",
+            "layout",
+            "cards",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "broll_caption"
+            },
+            "clip": {
+              "$ref": "#/$defs/assetRef"
+            },
+            "lines": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "clip",
+            "lines",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "icon_statement"
+            },
+            "icons": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 6,
+              "items": {
+                "type": "string"
+              }
+            },
+            "focus_index": {
+              "type": [
+                "integer",
+                "array"
+              ],
+              "minimum": 0,
+              "minItems": 1,
+              "maxItems": 8,
+              "items": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "description": "Leave out to let the focus (the raised white tile) follow the line: with one phrase per icon (phrases end at . , ; : ! ? ·, e.g. \"Plan. Write. Ship.\" with three icons) the phrases reveal one beat apart and the focus moves with them; otherwise it steps along the row one icon per beat. A number pins the focus on that icon (0-based) for the whole shot; an array names the icon for each phrase."
+            },
+            "line": {
+              "$ref": "#/$defs/text"
+            }
+          },
+          "required": [
+            "type",
+            "icons",
+            "line",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "device_on_plate"
+            },
+            "plate": {
+              "$ref": "#/$defs/assetRef"
+            },
+            "screen": {
+              "$ref": "#/$defs/assetRef"
+            },
+            "scroll": {
+              "type": "boolean",
+              "default": true
+            },
+            "lines": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 2,
+              "items": {
+                "$ref": "#/$defs/text"
+              }
+            }
+          },
+          "required": [
+            "type",
+            "plate",
+            "screen",
+            "lines",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "montage"
+            },
+            "items": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 10,
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "image",
+                  "beats"
+                ],
+                "properties": {
+                  "image": {
+                    "$ref": "#/$defs/assetRef",
+                    "description": "Any raster image: research:screens/… (screenshots, section crops), research:images/imgN.*, media:…, user:…. Every item covers the full frame whatever its aspect ratio."
+                  },
+                  "beats": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 6
+                  },
+                  "camera": {
+                    "enum": [
+                      "push_in",
+                      "pan_down",
+                      "pan_right",
+                      "still"
+                    ],
+                    "default": "push_in",
+                    "description": "push_in (slow 12% zoom) · pan_down / pan_right (travel across the image; the image is scaled to cover the frame, with a little extra zoom when it has no room to travel along that axis) · still."
+                  }
+                }
+              }
+            }
+          },
+          "required": [
+            "type",
+            "items",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "pill_burst"
+            },
+            "steps": {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 3,
+              "items": {
+                "type": "string",
+                "maxLength": 32
+              }
+            },
+            "burst": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 24,
+              "items": {
+                "$ref": "#/$defs/assetRef"
+              }
+            },
+            "source_ids": {
+              "$ref": "#/$defs/sourceIds"
+            }
+          },
+          "required": [
+            "type",
+            "steps",
+            "burst",
+            "source_ids",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "omt"
+            },
+            "words": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 2,
+              "items": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 12
+              },
+              "default": [
+                "One",
+                "More Thing"
+              ],
+              "description": "Two parts: words[0] is the large word that slams in from the right (about 440px → 144px); words[1] is the remainder, filled in from grey to ink once words[0] has settled. Joined, they must equal an entry of the style-phrase whitelist (One More Thing, or its Chinese equivalent), so source_ids is not needed. omt must come immediately before the divider of the is_surprise chapter."
+            }
+          },
+          "required": [
+            "type",
+            "beats"
+          ]
+        },
+        {
+          "properties": {
+            "type": {
+              "const": "end_card"
+            },
+            "decor": {
+              "type": "array",
+              "maxItems": 12,
+              "items": {
+                "$ref": "#/$defs/assetRef"
+              }
+            },
+            "beats": {
+              "type": "integer",
+              "minimum": 12,
+              "maximum": 48,
+              "description": "12–48 beats (6–24 s at 120 BPM). With music, phrase_align may change it by −3…+7 beats (never below 12); the build prints the change."
+            },
+            "url": {
+              "type": [
+                "string",
+                "boolean"
+              ],
+              "not": {
+                "const": true
+              },
+              "pattern": "^(https?://)?[A-Za-z0-9-]+(\\.[A-Za-z0-9-]+)+(:[0-9]+)?(/[^\\s]*)?$",
+              "description": "The address shown under the tagline. Default: the domain of meta.source_url (www. dropped). A domain or URL is a fact and needs no source_ids. false hides the line."
+            }
+          },
+          "required": [
+            "type",
+            "beats"
+          ]
+        }
+      ],
+      "unevaluatedProperties": false
+    },
+    "mediaJob": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "kind",
+        "prompt",
+        "out"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "kind": {
+          "enum": [
+            "plate",
+            "broll",
+            "character",
+            "music"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 10,
+          "maxLength": 1200
+        },
+        "params": {
+          "type": "object",
+          "description": "Provider-independent: plate {aspect:\"16:9\"}; broll {seconds:5, image?:assetRef|URL, images?:(assetRef|URL)[]} (reference images for image-to-video: another job's out, a research screenshot or a file; when omitted, a provider that needs a reference image picks the plate of the same chapter automatically); character {transparent:true}; music {seconds, bpm}; provider?: overrides defaults."
+        },
+        "out": {
+          "type": "string",
+          "pattern": "^media:.+"
+        }
+      }
+    },
+    "concept": {
+      "type": "boolean",
+      "description": "Illustrative UI text (window title, input placeholder, etc.) that does not cite research. When true, none of this item's on-screen strings may contain a digit (validate reports an error). Provide either this or source_ids."
+    },
+    "targetId": {
+      "type": "string",
+      "pattern": "^(el|copy|sec):[0-9]+$",
+      "description": "A research.json item that carries rect_css: an element (el:N), a copy fragment (copy:N) or a section (sec:N). It must be on the same page as the screenshot."
+    }
+  }
+}

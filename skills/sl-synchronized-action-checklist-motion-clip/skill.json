@@ -1,6 +1,6 @@
 {
   "slug": "sl-synchronized-action-checklist-motion-clip",
-  "version": "1.0.3",
+  "version": "2.0.2",
   "output": "video",
   "family": "video-broll",
   "engine": "video-generator",
@@ -34,8 +34,7 @@
       "host-llm"
     ],
     "tool": [
-      "playwright",
-      "ffmpeg"
+      "hyperframes"
     ]
   },
   "agents": [
@@ -46,7 +45,7 @@
     "opencode"
   ],
   "requires": {
-    "node": ">=20",
+    "node": ">=22",
     "ffmpeg": true,
     "apiKey": "none"
   },
@@ -59,8 +58,14 @@
   ],
   "include": [
     "SKILL.md",
-    "references/**",
-    "scripts/**"
+    "package.json",
+    "package-lock.json",
+    "scripts/**",
+    "engine/**",
+    "effect/**",
+    "assets/**",
+    "examples/**",
+    "references/**"
   ],
   "preview": {
     "kind": "video",

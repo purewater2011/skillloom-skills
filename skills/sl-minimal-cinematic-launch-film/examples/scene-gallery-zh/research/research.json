@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "source": "brief",
+  "url": "https://tandem.example/zh/",
+  "final_url": "https://tandem.example/zh/",
+  "fetched_at": "2026-10-16T12:00:00Z",
+  "language": "zh-CN",
+  "pages": [],
+  "brand": {
+    "name": "同行",
+    "logo_candidates": [
+      {
+        "id": "img:logo0",
+        "path": "brand/logo.svg",
+        "kind": "svg",
+        "source": "header > a > svg",
+        "score": 0.93
+      }
+    ],
+    "colors": {
+      "accent": "#4484F4",
+      "accent_candidates": [
+        {
+          "hex": "#4484F4",
+          "where": "button.primary background",
+          "count": 14
+        },
+        {
+          "hex": "#111111",
+          "where": "body color",
+          "count": 220
+        }
+      ],
+      "background": "#FFFFFF",
+      "text": "#111111",
+      "scheme": "light"
+    },
+    "fonts": {
+      "heading": "Inter",
+      "body": "Inter"
+    }
+  },
+  "copy": [
+    {
+      "id": "copy:0",
+      "page": "page:0",
+      "kind": "title",
+      "text": "同行：把活干完的 AI 同事"
+    },
+    {
+      "id": "copy:1",
+      "page": "page:0",
+      "kind": "h1",
+      "text": "认识你的 AI 同事"
+    },
+    {
+      "id": "copy:2",
+      "page": "page:0",
+      "kind": "p",
+      "text": "交给它一件事，它把结果带回来。"
+    },
+    {
+      "id": "copy:3",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "真结果，不是草稿"
+    },
+    {
+      "id": "copy:4",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "它就在你常用的工具里干活"
+    },
+    {
+      "id": "copy:5",
+      "page": "page:0",
+      "kind": "p",
+      "text": "全天候替你值班。"
+    },
+    {
+      "id": "copy:6",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "下一次，它自己就跑了"
+    },
+    {
+      "id": "copy:7",
+      "page": "page:0",
+      "kind": "p",
+      "text": "按计划运行，到点就做。"
+    },
+    {
+      "id": "copy:8",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "同行 手机版"
+    },
+    {
+      "id": "copy:9",
+      "page": "page:0",
+      "kind": "p",
+      "text": "同事，装进口袋。"
+    },
+    {
+      "id": "copy:10",
+      "page": "page:0",
+      "kind": "nav",
+      "text": "同事 · 桌面 · 例行 · 手机"
+    },
+    {
+      "id": "copy:11",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "让每位同事各司其职"
+    },
+    {
+      "id": "copy:12",
+      "page": "page:0",
+      "kind": "h2",
+      "text": "三步搞定"
+    },
+    {
+      "id": "copy:13",
+      "page": "page:0",
+      "kind": "li",
+      "text": "选同事 · 接工具 · 定计划"
+    },
+    {
+      "id": "copy:14",
+      "page": "page:0",
+      "kind": "p",
+      "text": "请你的助手安装同行，并接入你的收件箱。"
+    }
+  ],
+  "elements": [],
+  "images": [],
+  "sections": [],
+  "warnings": [
+    "example fixture written like a brief: there are no screenshots, so use rebuilt UI (ui_shot source.kind \"rebuilt\") instead of screenshot ui_shots, montages and device shots"
+  ]
+}

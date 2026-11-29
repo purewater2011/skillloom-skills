@@ -1,0 +1,82 @@
+{
+  "slug": "sl-minimal-cinematic-launch-film",
+  "version": "2.0.2",
+  "output": "video",
+  "family": "video-flagship",
+  "engine": "video-flagship",
+  "styleFamily": "cinematic",
+  "tier": "free",
+  "tags": {
+    "target_user": [
+      "solo-founder",
+      "indie-hacker",
+      "product-marketing-manager"
+    ],
+    "task": [
+      "create-explainer-video",
+      "create-social-brand-video"
+    ],
+    "scenario": [
+      "social-campaign",
+      "product-launch"
+    ],
+    "domain": [
+      "marketing-advertising",
+      "tech-software",
+      "startup"
+    ],
+    "highlight": [
+      "style-locked",
+      "editable-output",
+      "source-faithful"
+    ],
+    "style": [
+      "cinematic",
+      "minimal",
+      "editorial"
+    ],
+    "model": [
+      "host-llm",
+      "gpt-image",
+      "seedance"
+    ],
+    "tool": [
+      "hyperframes"
+    ]
+  },
+  "agents": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "opencode"
+  ],
+  "requires": {
+    "node": ">=22",
+    "ffmpeg": true,
+    "apiKey": "optional"
+  },
+  "licenses": [
+    {
+      "name": "Minimal Cinematic Launch Film",
+      "license": "MIT",
+      "url": "https://skillloom.dev/skills/sl-minimal-cinematic-launch-film"
+    }
+  ],
+  "include": [
+    "SKILL.md",
+    "package.json",
+    "package-lock.json",
+    "config/**",
+    "engine/**",
+    "examples/**",
+    "references/**",
+    "scripts/**",
+    "spec/**"
+  ],
+  "preview": {
+    "kind": "video",
+    "entry": "preview/demo.html"
+  },
+  "generationCostCents": 42
+}

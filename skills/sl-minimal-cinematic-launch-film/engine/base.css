@@ -1,0 +1,62 @@
+/* Launch film — base styles. Layout is fixed at build time (absolute px); nothing here
+   animates (no CSS animation / transition). The body's text settings must match the build-time measurement page
+   (scripts/lib/text-fit.mjs): words are measured in one run and drawn one by one, so nothing that depends on the
+   neighbouring characters (CJK punctuation trimming) may differ between the two. */
+html, body { margin: 0; padding: 0; background: #000; }
+body { font-family: "Inter", "Noto Sans SC", sans-serif; font-feature-settings: "kern" 1; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; text-spacing-trim: space-all; }
+#stage { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+.layer-bg { position: absolute; inset: 0; }
+.shot { position: absolute; inset: 0; overflow: hidden; }
+.bg { position: absolute; inset: 0; }
+.txt { white-space: pre; }
+.tline { position: absolute; display: block; white-space: pre; }
+.tok { position: absolute; top: 0; display: block; white-space: pre; }
+.tok-img { display: block; width: auto; }
+.center-row { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
+.logo { display: block; }
+.dlist { position: absolute; width: 1px; height: 1px; }
+.drow { position: absolute; white-space: pre; }
+.annot { position: absolute; left: 0; top: 0; overflow: visible; }
+.decor { position: absolute; }
+.decor-r, .decor-f { position: absolute; inset: 0; }
+.decor-f img { display: block; }
+.tile { position: absolute; inset: 12%; border-radius: 28%; }
+.endcard { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.endcard-row { display: flex; align-items: center; gap: 32px; }
+.mark { position: relative; white-space: pre; }
+.ch { position: absolute; top: 0; display: block; white-space: pre; }
+.tagline { margin-top: 24px; white-space: pre; display: block; }
+.endcard-url { margin-top: 18px; white-space: pre; display: block; }
+.concept-badge { position: absolute; left: 0; right: 0; text-align: center; bottom: 104px; font-size: 28px; letter-spacing: 0.02em; }
+.fontwarm { position: absolute; left: 0; top: 0; width: 1px; height: 1px; overflow: hidden; opacity: 0; white-space: pre; }
+.plate { overflow: hidden; }
+.glass { position: absolute; overflow: hidden; box-sizing: border-box; }
+.gc-content { position: absolute; inset: 0; display: flex; align-items: center; gap: 28px; padding: 0 48px; box-sizing: border-box; }
+.gc-dot { width: 28px; height: 28px; border-radius: 50%; flex: none; }
+.gc-icon { flex: none; display: flex; }
+.gc-text { line-height: 1.2; }
+.gc-arrow { position: absolute; width: 72px; height: 72px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 30px rgba(0,0,0,.18); }
+.gl-row { position: absolute; left: 48px; right: 48px; display: flex; align-items: center; gap: 28px; }
+.ck { width: 52px; height: 52px; border-radius: 50%; border: 3px solid; position: relative; flex: none; box-sizing: border-box; }
+.ck-fill { position: absolute; inset: -3px; border-radius: 50%; display: flex; align-items: center; justify-content: center; }
+/* ui_shot camera rig: .cam (frame centre) > .cam-s (scale) > .cam-p (pan, source px) */
+.cam { position: absolute; left: 960px; top: 540px; width: 0; height: 0; }
+.cam-s, .cam-p { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; }
+.win { position: absolute; background: #fff; overflow: hidden; }
+.win-bar { position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; background: #F3F3F5; border-bottom: 1px solid rgba(0,0,0,.08); box-sizing: border-box; }
+.win-dot { border-radius: 50%; flex: none; }
+.cursor { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.cursor-s, .cursor-k { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.ripple { position: absolute; border-radius: 50%; box-sizing: border-box; }
+.ov { position: absolute; box-sizing: border-box; }
+.ov-ch { position: absolute; top: 0; display: block; white-space: pre; }
+/* rebuilt components (1920×1080 canvas px) */
+.cmp { position: absolute; left: 160px; top: 90px; width: 1600px; height: 900px; border-radius: 28px; background: #fff; overflow: hidden; box-shadow: 0 40px 120px rgba(16,24,40,.18), 0 0 0 1px rgba(16,24,40,.06); color: #1C1C24; }
+.cmp * { box-sizing: border-box; }
+.pill { position: absolute; width: 0; height: 0; }
+.pill-bg { position: absolute; box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+.pill-t { position: absolute; left: -2000px; width: 4000px; top: -48px; height: 96px; line-height: 96px; text-align: center; font-size: 96px; font-weight: 600; white-space: pre; }
+.phone { position: absolute; border-radius: 70px; background: #0E0E10; box-shadow: 0 40px 100px rgba(0,0,0,.35); }
+.phone-screen { position: absolute; overflow: hidden; background: #fff; }
+.montage-item { position: absolute; inset: 0; overflow: hidden; background: #fff; }
+.icon-tile { position: absolute; display: flex; align-items: center; justify-content: center; border-radius: 22px; }

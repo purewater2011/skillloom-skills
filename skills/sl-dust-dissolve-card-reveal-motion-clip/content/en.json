@@ -1,0 +1,57 @@
+{
+  "name": "Dust Dissolve Card Reveal Motion Clip",
+  "description": "A short clip with a fixed storyline: a card of four items is scanned and flagged line by line, blows away as dust, and leaves one closing line with a counted figure. Change the words, items, prices, palette, aspect and timing; the story and the card are fixed, with no audio, photo or real-app screen.",
+  "whatYouGet": [
+    "A 7.7-second MP4 in 1920x1080 or 1080x1920: one shot, with no title card, end card or audio track",
+    "A card of four items with prices, flagged one by one by a band of light, then blown away as dust along a ragged edge",
+    "A closing line uncovered where the card was, then a chip whose number rolls, digit by digit, to the total of the four prices",
+    "Your own words, items and prices, one of three palettes (paper, clay or night), five timing values and an optional name mark"
+  ],
+  "goodFit": [
+    "A short clip that says we found these and they are gone: unused subscriptions, stale tasks, old licences, lost files",
+    "A series that needs the same clip in 16:9 and 9:16, in one palette across the series",
+    "Short, plain words: two lines, a card title, four names with prices, a closing line and a chip"
+  ],
+  "notFor": [
+    "More or fewer than four items, a different story or a different card: the storyline and the four-row card are fixed",
+    "Sound, voice-over or music: the clip has no audio",
+    "Photos, footage or recordings of a real app or person; another product's screen, logo or brand"
+  ],
+  "requiredInputs": [
+    "A card title and exactly four items, each with a name and a price",
+    "The opening line in two halves, the second line and the closing line",
+    "The chip's words and its number, which should be the sum of the four prices",
+    "Optional: your product's name, a palette (paper, clay or night), 16:9 or 9:16, and timing values"
+  ],
+  "faq": [
+    {
+      "q": "Does it need a video model or an API key?",
+      "a": "No. The clip is drawn in code and rendered on your own machine, so there is no key and nothing is uploaded. The first run installs about 120 MB of packages and, only if your browser would crop the page, a browser of about 100 MB."
+    },
+    {
+      "q": "What can I change?",
+      "a": "All the words, the card title, the four names and prices, the chip's text and number, the palette (paper, clay or night), 16:9 or 9:16, and five timing values (stroke start, pause before the gust, scan, gust, number roll). You can also add your own product's name above the opening line, throughout as one line of text."
+    },
+    {
+      "q": "What stays fixed?",
+      "a": "The storyline, the card with exactly four rows and the order of the beats: scan, marks, gust, closing line, chip. There is no audio, no photo and no real-app screen; the card is drawn for this clip. A different story or layout means editing the effect file yourself."
+    },
+    {
+      "q": "Do the card, the sentences and the number have to agree?",
+      "a": "Yes, they tell one story. If you rewrite the card, rewrite the sentences too, and set the chip's number to the sum of the four prices; the run prints a reminder that names the fields when they disagree."
+    }
+  ],
+  "demoPrompt": "/sl-dust-dissolve-card-reveal-motion-clip Make a 7.7-second 16:9 paper clip: the line Unused plans still bill you. over a card Recurring charges with Zibbly Backup $9/mo, Gloomberry Reads $12/mo, Plinkfit $18/mo and Wonkle TV $24/mo. A band of light marks the four rows, a gust blows the card away as dust, Cancelled before the next bill. is uncovered, and the chip counts up to Saves $63 a month.",
+  "followUpPrompts": [
+    "Render it in 9:16 in the night palette and keep every word.",
+    "Change it to four of my own subscriptions with their prices, rewrite the sentences to match and set the chip to their total.",
+    "Slow the gust a little and give the number a longer roll."
+  ],
+  "dependencies": [
+    "Node.js 22+",
+    "FFmpeg with libvpx (ffmpeg and ffprobe on PATH)",
+    "npm packages pinned by package-lock.json (npm ci, about 120 MB): HyperFrames 0.8.164 and puppeteer-core",
+    "Chrome, or Chrome Headless Shell (one-time download of about 100 MB) when the doctor reports that desktop Chrome would crop the picture"
+  ],
+  "externalCostNote": "Free: renders on your machine with no API key; HyperFrames telemetry and update checks are switched off."
+}

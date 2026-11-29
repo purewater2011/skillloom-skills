@@ -34,12 +34,12 @@ a:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid colo
 .quote-card{padding:calc(28px * var(--space));display:grid;gap:18px;align-content:space-between}
 .quote-card blockquote{margin:0;font-size:1.08rem;line-height:1.55}
 .person{display:flex;align-items:center;gap:12px}
-.avatar{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-weight:700;font-size:.9rem;color:var(--on-accent);background:linear-gradient(135deg,var(--accent),var(--accent-2))}
+.avatar{flex:none;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;font-weight:700;font-size:.9rem;color:var(--on-accent);background:var(--accent)}
 .person b{display:block;font-size:.95rem}
 .person small{color:var(--muted)}
 .block-frame{padding:clamp(20px,4vw,48px) 0}
 .block-label{width:min(1160px,100% - 40px);margin:0 auto 18px;display:flex;justify-content:space-between;align-items:center;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.block-stage{border-radius:calc(var(--radius) + 10px);width:min(1220px,100% - 24px);margin-inline:auto;background:var(--bg);border:1px solid var(--rule);overflow:hidden}
+.block-stage{width:min(1220px,100% - 24px);margin-inline:auto;background:var(--bg);overflow:hidden}
 .block-stage .section{padding-block:calc(72px * var(--space))}
 @media (max-width:640px){.section{padding-block:calc(64px * var(--space))}
 [class^="hv-"],[class*=" hv-"]{overflow:hidden;max-width:100%}
@@ -61,7 +61,7 @@ html,body{overflow-x:clip}
 </style>
 </head>
 <body class="block-frame">
-<div class="block-label"><span>Masonry Testimonial Wall UI Block</span><span>Block preview</span></div><div class="block-stage">
+<div class="block-stage">
 <main id="main">
 <section class="section tv-masonry" id="customers"><div class="wrap"><div class="sec-head"><h1>Small teams, steadier days</h1></div><div class="t-list "><figure class="card quote-card"><blockquote>We stopped losing decisions in long message threads. The whole team knows what is moving and what needs attention.</blockquote><figcaption><div class="person"><span class="avatar" role="img" aria-label="Portrait placeholder: Maya Chen"><span aria-hidden="true">MC</span></span><div><b>Maya Chen</b><small>Studio co-founder</small></div></div></figcaption></figure><figure class="card quote-card"><blockquote>Setup took an afternoon, and our weekly planning finally fits into one clear place. It feels calm even when work gets busy.</blockquote><figcaption><div class="person"><span class="avatar" role="img" aria-label="Portrait placeholder: Owen Patel"><span aria-hidden="true">OP</span></span><div><b>Owen Patel</b><small>Operations lead</small></div></div></figcaption></figure><figure class="card quote-card"><blockquote>I can see what is blocked before it turns into a surprise. That small change has made handoffs much less stressful.</blockquote><figcaption><div class="person"><span class="avatar" role="img" aria-label="Portrait placeholder: Leah Brooks"><span aria-hidden="true">LB</span></span><div><b>Leah Brooks</b><small>Independent consultant</small></div></div></figcaption></figure></div></div></section>
 </main>

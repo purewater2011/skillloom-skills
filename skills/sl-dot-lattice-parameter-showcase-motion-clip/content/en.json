@@ -1,0 +1,57 @@
+{
+  "name": "Dot Lattice Parameter Showcase Motion Clip",
+  "description": "A short clip with a fixed storyline: six sliders move one at a time and a dot lattice answers each one, ending on a swirl of tinted dashes and one closing line. Change both lines, the panel heading, six names, palette, aspect and timing; the six changes and their order are fixed. No audio, photo or real-app screen.",
+  "whatYouGet": [
+    "A 9.6-second MP4 in 1920x1080 or 1080x1920: one shot, with no title card, end card or audio track",
+    "A panel of six sliders touched one by one, each with a number that counts, and a lattice of 841 dots that follows every slider",
+    "Six changes that pile up in a fixed order: dot size, spacing, waves through the rows, a circle cut out, a swirl of strokes, accent tones",
+    "A closing line that comes up under the finished lattice, then a picture that holds still for 1.35 s",
+    "Your own words and slider numbers, one of three palettes (paper, clay or night), three timing values and an optional name mark"
+  ],
+  "goodFit": [
+    "A short clip that says a look is only a handful of settings: a design system, a visual style, a generator, a library",
+    "A series that needs the same clip in 16:9 and 9:16, in one palette across the series",
+    "Short, plain words: an opening line in two halves, a panel heading, six slider names and a closing line"
+  ],
+  "notFor": [
+    "More or fewer than six sliders, or a different figure: the six changes and their order are fixed",
+    "Sound, voice-over or music: the clip has no audio",
+    "Photos, footage or recordings of a real app or person; another product's screen, logo or brand"
+  ],
+  "requiredInputs": [
+    "The opening line in two halves and the closing line in two halves",
+    "A panel heading and six slider names, in the order the sliders are touched",
+    "Optional: your product's name, slider numbers, a palette (paper, clay or night), 16:9 or 9:16, and timing values"
+  ],
+  "faq": [
+    {
+      "q": "Does it need a video model or an API key?",
+      "a": "No. The clip is drawn in code and rendered on your own machine, so there is no key and nothing is uploaded. The first run installs about 120 MB of packages and, only if your browser would crop the page, a browser of about 100 MB."
+    },
+    {
+      "q": "What can I change?",
+      "a": "The opening and closing lines (each in two halves), the panel heading, the six slider names, the numbers each slider shows, the palette (paper, clay or night), 16:9 or 9:16, and three timing values. You can add your own product's name as one line of text that stays on screen from the first frame to the last."
+    },
+    {
+      "q": "What stays fixed?",
+      "a": "The storyline and the six changes in their order: size, gap, stagger, density, tilt, tint. What each row does is fixed by its place, whatever you call it. There is no audio, no photo and no real-app screen; everything is drawn for this clip. A different figure means editing the effect file yourself."
+    },
+    {
+      "q": "Do the names and the sentences have to agree?",
+      "a": "Yes, they tell one story. If you rename the six sliders, change the panel heading and the opening line too; if you rewrite one of the two lines, rewrite the other. The run prints a reminder that names the fields when they disagree."
+    }
+  ],
+  "demoPrompt": "/sl-dot-lattice-parameter-showcase-motion-clip Make a 9.6-second 16:9 paper clip: the line Six sliders shape a plain grid. over a panel Dot controls with the sliders Size, Gap, Stagger, Density, Tilt and Tint. Each slider moves and a lattice of 841 dots follows it, ending as a swirl of tinted dashes, and Six numbers hold the whole look. comes up under it.",
+  "followUpPrompts": [
+    "Render it in 9:16 in the night palette and keep every word.",
+    "Rename the six sliders for my own design system and change the panel heading and both lines to match.",
+    "Let the sliders follow each other a little faster."
+  ],
+  "dependencies": [
+    "Node.js 22+",
+    "FFmpeg with libvpx (ffmpeg and ffprobe on PATH)",
+    "npm packages pinned by package-lock.json (npm ci, about 120 MB): HyperFrames 0.8.164 and puppeteer-core",
+    "Chrome, or Chrome Headless Shell (one-time download of about 100 MB) when the doctor reports that desktop Chrome would crop the picture"
+  ],
+  "externalCostNote": "Free: renders on your machine with no API key; HyperFrames telemetry and update checks are switched off."
+}

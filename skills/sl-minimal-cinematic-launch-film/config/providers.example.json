@@ -1,0 +1,96 @@
+{
+  "_note": "Media providers. Copy this file (or one of the presets next to it) and pass it with --config to plan-media and gen-media. Keys come only from environment variables (api_key_env) and are never written here. Prices carry a unit (USD, CNY, …); every unit is totalled and budgeted separately and never converted. A model without a price is unpriced and gen-media refuses it: fill in your provider's current rate before you use it. The defaults keep everything offline and free: missing plates become a brand gradient, and a film without generated b-roll or music uses rebuilt UI and a silent beat grid (or the user's own music file).",
+  "defaults": {
+    "plate": "none",
+    "character": "none",
+    "broll": "none",
+    "music": "none"
+  },
+  "providers": {
+    "none": {
+      "module": "none"
+    },
+    "user-files": {
+      "module": "user-files"
+    },
+    "skillloom": {
+      "_note": "SkillLoom generation gateway (GPT Image 2), paid from your prepaid SkillLoom generation key. Set SKILLLOOM_API_KEY and SKILLLOOM_BASE_URL (or run `npx skillloom doctor --write-env`). Plates only. Prices are the gateway's per-image rates by resolution tier; gen-media also needs --confirm-paid for this provider.",
+      "module": "skillloom-images",
+      "unit": "USD",
+      "api_key_env": "SKILLLOOM_API_KEY",
+      "base_url_env": "SKILLLOOM_BASE_URL",
+      "models": {
+        "plate_2560": "gpt-image-2@2k",
+        "plate_3840": "gpt-image-2@4k"
+      },
+      "price": {
+        "gpt-image-2@1k": {
+          "per_image": 0.04
+        },
+        "gpt-image-2@2k": {
+          "per_image": 0.14
+        },
+        "gpt-image-2@4k": {
+          "per_image": 0.18
+        }
+      }
+    },
+    "openai-images": {
+      "_note": "Bring your own key: any OpenAI-compatible image endpoint (base_url). Fill in your price per image before use.",
+      "module": "openai-images",
+      "base_url": "https://api.openai.com",
+      "api_key_env": "OPENAI_API_KEY",
+      "models": {
+        "plate_2560": "gpt-image-2.5-2k",
+        "plate_3840": "gpt-image-2.5-4k",
+        "character": "gpt-image-2.5"
+      },
+      "price_usd": {
+        "gpt-image-2.5-2k": {
+          "per_image": null
+        },
+        "gpt-image-2.5-4k": {
+          "per_image": null
+        },
+        "gpt-image-2.5": {
+          "per_image": null
+        }
+      }
+    },
+    "fal": {
+      "_note": "Bring your own FAL key. Fill in your prices (per image / per second) before use.",
+      "module": "fal",
+      "api_key_env": "FAL_KEY",
+      "models": {
+        "broll": "fal-ai/bytedance/seedance/v2.5/text-to-video",
+        "plate_2560": "fal-ai/gpt-image-2.5",
+        "music": "fal-ai/elevenlabs/music"
+      },
+      "price_usd": {
+        "fal-ai/bytedance/seedance/v2.5/text-to-video": {
+          "per_second": null
+        },
+        "fal-ai/gpt-image-2.5": {
+          "per_image": null
+        },
+        "fal-ai/elevenlabs/music": {
+          "per_second": null
+        }
+      }
+    },
+    "elevenlabs": {
+      "_note": "Bring your own ElevenLabs key for generated music. Fill in your price per second before use.",
+      "module": "elevenlabs",
+      "base_url": "https://api.elevenlabs.io",
+      "api_key_env": "ELEVENLABS_API_KEY",
+      "models": {
+        "music": "music_v1"
+      },
+      "price_usd": {
+        "music_v1": {
+          "per_second": null
+        }
+      }
+    }
+  }
+}

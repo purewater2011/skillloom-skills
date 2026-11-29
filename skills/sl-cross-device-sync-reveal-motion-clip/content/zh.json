@@ -1,0 +1,56 @@
+{
+  "name": "跨设备同步动效片段",
+  "description": "一条固定剧情的短片模板：手机上逐项完成三步，镜头拉远后，笔记本、发布日志、消息和手表同步变成完成态。可以改文案、配色、画幅（16:9 或 9:16）和节奏参数；剧情、五块屏的布局和三步结构是固定的，没有音频、照片和真实应用的界面。",
+  "whatYouGet": [
+    "一条 7.9 秒的 MP4（1920x1080 或 1080x1920），单镜头，没有标题卡、尾卡和音轨",
+    "手机特写里三步逐项完成，镜头拉远后露出笔记本、发布日志、消息和手表",
+    "脉冲环从手机扩出，四块屏依次变成完成态，标语 One tick. Every screen. 落下并盖上打勾印章",
+    "你自己的文案、三套配色（paper、clay、night）和五个节奏参数，全部用代码画成，没有照片"
+  ],
+  "goodFit": [
+    "发布、更新或功能介绍短片：想说「做一次，每块屏都完成」",
+    "同一条片子要出 16:9 和 9:16、并沿用系列配色的内容",
+    "文字很短：一个三步任务、两个状态词和一句分两半的标语"
+  ],
+  "notFor": [
+    "不是三步，或要换成别的剧情、别的屏幕：剧情和五块屏的布局是固定的",
+    "配音、配乐或任何声音：片子没有音轨",
+    "照片、实拍素材，或真实应用、真实人物的录屏；别家产品的画面、标志和品牌"
+  ],
+  "requiredInputs": [
+    "任务名称和恰好三句简短的步骤",
+    "前后两个状态词，以及落在屏幕下方的标语",
+    "日志标题、消息的提问和回复、手表的标签，要与任务一致",
+    "可选：配色（paper、clay 或 night）、16:9 或 9:16、节奏参数"
+  ],
+  "faq": [
+    {
+      "q": "需要视频模型或 API key 吗？",
+      "a": "不需要。片子用代码画成，用 HyperFrames 在你自己的电脑上渲染，没有 key，也不会上传任何东西。首次运行会安装约 120 MB 的依赖包；只有当你的 Chrome 会把画面裁掉时，才需要再下载约 100 MB 的浏览器。"
+    },
+    {
+      "q": "哪些可以改？",
+      "a": "每块屏幕和标语里的文字、配色（paper、clay、night）、16:9 或 9:16，以及五个节奏参数：第一步的时刻、步与步的间隔、镜头拉远的时长、脉冲环出发前的停顿、各块屏幕依次完成的间隔。"
+    },
+    {
+      "q": "哪些是固定的？",
+      "a": "剧情、五块屏的布局和三步结构。没有音频，没有照片，也没有真实应用的界面，每块屏都是为这条片子画的。想换剧情或布局，需要自己改效果文件。"
+    },
+    {
+      "q": "几块屏幕上的文字要保持一致吗？",
+      "a": "要，它们展示的是同一个任务。改了任务和步骤，也要同步改手表标签、日志标题，以及消息的提问和回复；运行时会列出需要同步的字段来提醒你。"
+    }
+  ],
+  "demoPrompt": "/sl-cross-device-sync-reveal-motion-clip 做一条 7.9 秒、16:9、paper 配色的片子：手机先把 Friday digest（Write the notes、Run the checks、Send it out）逐项打勾，镜头拉远，露出笔记本、Release log、Mara 问 Is the digest ready? 的消息和标签为 Digest 的手表。脉冲环扫过，Waiting 变成 Synced，回复 Out. Everything is synced. 出现，手表的环合上，标语 One tick. Every screen. 落下。",
+  "followUpPrompts": [
+    "改成 9:16、night 配色，所有文字保持不变。",
+    "把任务改成 Launch checklist 和我自己的三步，日志、消息和手表的文字也跟着改。",
+    "把镜头拉远放慢一点，各块屏幕依次完成的间隔拉大一点。"
+  ],
+  "dependencies": [
+    "Node.js 22+",
+    "FFmpeg with libvpx (ffmpeg and ffprobe on PATH)",
+    "npm packages pinned by package-lock.json (npm ci, about 120 MB): HyperFrames 0.8.164 and puppeteer-core",
+    "Chrome, or Chrome Headless Shell (one-time download of about 100 MB) when the doctor reports that desktop Chrome would crop the picture"
+  ]
+}

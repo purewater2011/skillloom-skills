@@ -11,6 +11,6 @@ Fill this table from the brief before touching the composition. Leave a cell emp
 5 | checklist or marquee | what is included | REPLACE |
 6 | end | brand + call to action | REPLACE |
 
-Available scene kinds: `title`, `words`, `card`, `counter`, `bars`, `checklist`, `quote`, `marquee`, `device`, `end` (see the commented examples in `references/composition.html`).
+Available scene kinds: `title`, `words`, `card`, `counter`, `bars`, `checklist`, `quote`, `marquee`, `device`, `icons`, `fan`, `map`, `trace`, `layered`, `end` (see the commented examples in `references/composition.html`).
 
 Required from the user: product or brand name, the one message, any number shown on screen. Optional: brand tokens (four colors), canvas, music (licensed by the user).

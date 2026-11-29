@@ -1,0 +1,74 @@
+{
+  "slug": "sl-dot-lattice-parameter-showcase-motion-clip",
+  "version": "1.0.2",
+  "output": "video",
+  "family": "video-broll",
+  "engine": "video-generator",
+  "styleFamily": "minimalist",
+  "tier": "free",
+  "tags": {
+    "target_user": [
+      "social-media-creator"
+    ],
+    "task": [
+      "create-broll-animation"
+    ],
+    "scenario": [
+      "content-publishing"
+    ],
+    "domain": [
+      "media-publishing",
+      "education"
+    ],
+    "highlight": [
+      "style-locked",
+      "series-consistent",
+      "editable-output"
+    ],
+    "style": [
+      "minimalist",
+      "editorial",
+      "typographic"
+    ],
+    "model": [
+      "host-llm"
+    ],
+    "tool": [
+      "hyperframes"
+    ]
+  },
+  "agents": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "gemini-cli",
+    "opencode"
+  ],
+  "requires": {
+    "node": ">=22",
+    "ffmpeg": true,
+    "apiKey": "none"
+  },
+  "licenses": [
+    {
+      "name": "Dot Lattice Parameter Showcase Motion Clip",
+      "license": "MIT",
+      "url": "https://skillloom.dev/skills/sl-dot-lattice-parameter-showcase-motion-clip"
+    }
+  ],
+  "include": [
+    "SKILL.md",
+    "package.json",
+    "package-lock.json",
+    "scripts/**",
+    "engine/**",
+    "effect/**",
+    "assets/**",
+    "examples/**",
+    "references/**"
+  ],
+  "preview": {
+    "kind": "video",
+    "entry": "preview/demo.html"
+  }
+}

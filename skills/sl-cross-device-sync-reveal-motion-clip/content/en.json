@@ -1,0 +1,57 @@
+{
+  "name": "Cross-Device Sync Reveal Motion Clip",
+  "description": "A short launch clip with a fixed storyline: a phone ticks off three steps, the camera pulls back, and a laptop, a release log, a message thread and a watch all flip to done. You can change the words, palette, aspect and timing. The story, layout and three steps are fixed; there is no audio, photo or real-app screen.",
+  "whatYouGet": [
+    "A 7.9-second MP4 in 1920x1080 or 1080x1920: one shot, with no title card, end card or audio track",
+    "A phone close-up that ticks off three steps, then a pull-back to a laptop, a release log, a message thread and a watch",
+    "A pulse ring from the phone, the four screens turning to done one after another, then the line One tick. Every screen. and a tick stamp",
+    "Your own words, one of three palettes (paper, clay or night) and five timing values, all drawn in code with no photos"
+  ],
+  "goodFit": [
+    "A launch, update or feature clip that says do it once and it is done on every screen",
+    "A series that needs the same clip in 16:9 and 9:16, in one palette across the series",
+    "Short, plain words: one task of three steps, two status words and a line in two halves"
+  ],
+  "notFor": [
+    "A different story, other screens, or more or fewer than three steps: the storyline and the five-screen layout are fixed",
+    "Sound, voice-over or music: the clip has no audio",
+    "Photos, footage or recordings of a real app or person; another product's screen, logo or brand"
+  ],
+  "requiredInputs": [
+    "A task name and exactly three short steps",
+    "The two status words (before and after) and the line that lands under the screens",
+    "The words for the log title, the thread's question and reply, and the watch label, matching the task",
+    "Optional: a palette (paper, clay or night), 16:9 or 9:16, and timing values"
+  ],
+  "faq": [
+    {
+      "q": "Does it need a video model or an API key?",
+      "a": "No. The clip is drawn in code and rendered on your own machine with HyperFrames, so there is no key and nothing is uploaded. The first run installs about 120 MB of packages and, only if your Chrome would crop the page, a browser of about 100 MB."
+    },
+    {
+      "q": "What can I change?",
+      "a": "The words on every screen and in the line, the palette (paper, clay or night), 16:9 or 9:16, and five timing values: the first step, the gap between steps, the pull-back, a pause before the pulse ring, and the spacing of the answers."
+    },
+    {
+      "q": "What stays fixed?",
+      "a": "The storyline, the layout of the five screens and the three-step structure. There is no audio, no photo and no real-app screen; every screen is drawn for this clip. A different story or layout means editing the effect file yourself."
+    },
+    {
+      "q": "Do the screens have to agree with each other?",
+      "a": "Yes, they all show one task. If you change the task and the steps, also change the watch label, the log title and the thread's question and reply; the run prints a reminder that names those fields."
+    }
+  ],
+  "demoPrompt": "/sl-cross-device-sync-reveal-motion-clip Make a 7.9-second 16:9 paper clip: a phone ticks off Friday digest (Write the notes, Run the checks, Send it out), then the camera pulls back to a laptop, a Release log, a thread where Mara asks Is the digest ready? and a watch labelled Digest. A pulse ring leaves the phone: Waiting turns to Synced, the reply Out. Everything is synced. appears, the watch ring closes, and the line One tick. Every screen. lands.",
+  "followUpPrompts": [
+    "Render it in 9:16 in the night palette and keep every word.",
+    "Change the task to Launch checklist with three steps of mine, and update the log, the thread and the watch to match.",
+    "Slow the pull-back a little and space the screens' answers further apart."
+  ],
+  "dependencies": [
+    "Node.js 22+",
+    "FFmpeg with libvpx (ffmpeg and ffprobe on PATH)",
+    "npm packages pinned by package-lock.json (npm ci, about 120 MB): HyperFrames 0.8.164 and puppeteer-core",
+    "Chrome, or Chrome Headless Shell (one-time download of about 100 MB) when the doctor reports that desktop Chrome would crop the picture"
+  ],
+  "externalCostNote": "Free: renders on your machine with no API key; HyperFrames telemetry and update checks are switched off."
+}

@@ -1,0 +1,348 @@
+{
+  "version": 1,
+  "meta": {
+    "product": "同行",
+    "source_url": "https://tandem.example/zh/",
+    "language": "zh-CN",
+    "target_seconds": 48,
+    "resolution": "1080p",
+    "fps": 30,
+    "seed": 5
+  },
+  "brand": {
+    "accent": "#4484F4",
+    "canvas": "porcelain-neutral",
+    "logo": "research:brand/logo.svg",
+    "wordmark": "同行",
+    "fonts": {
+      "latin": "Inter",
+      "cjk": "Noto Sans SC"
+    },
+    "tagline": {
+      "text": "把活干完的 AI 同事",
+      "accent": [
+        "把活干完"
+      ],
+      "source_ids": [
+        "copy:0"
+      ]
+    }
+  },
+  "music": {
+    "source": "none",
+    "virtual_bpm": 120
+  },
+  "chapters": [
+    {
+      "id": "crew",
+      "word": "同事",
+      "pillar": "是什么",
+      "source_ids": [
+        "copy:1"
+      ]
+    },
+    {
+      "id": "desktop",
+      "word": "桌面",
+      "pillar": "在哪干活",
+      "source_ids": [
+        "copy:4"
+      ]
+    },
+    {
+      "id": "routines",
+      "word": "例行",
+      "pillar": "按计划运行",
+      "source_ids": [
+        "copy:6"
+      ]
+    },
+    {
+      "id": "app",
+      "word": "手机",
+      "pillar": "彩蛋：手机端",
+      "is_surprise": true,
+      "source_ids": [
+        "copy:8",
+        "copy:9"
+      ]
+    }
+  ],
+  "shots": [
+    {
+      "id": "z01",
+      "type": "cold_open",
+      "name": "同行",
+      "logo": "research:brand/logo-light.svg"
+    },
+    {
+      "id": "z02",
+      "type": "hero_word",
+      "beats": 5,
+      "word": "认识",
+      "then": {
+        "text": "认识你的 AI 同事",
+        "accent": [
+          "AI 同事"
+        ],
+        "source_ids": [
+          "copy:1"
+        ]
+      }
+    },
+    {
+      "id": "z03",
+      "type": "divider",
+      "beats": 4,
+      "chapter": "crew",
+      "lead": "全新"
+    },
+    {
+      "id": "z04",
+      "type": "statement",
+      "beats": 6,
+      "chapter": "crew",
+      "lines": [
+        {
+          "text": "交给它一件事，",
+          "source_ids": [
+            "copy:2"
+          ]
+        },
+        {
+          "text": "它把结果带回来。",
+          "accent": [
+            "结果"
+          ],
+          "source_ids": [
+            "copy:2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "z05",
+      "type": "statement",
+      "beats": 6,
+      "chapter": "crew",
+      "lines": [
+        {
+          "text": "真结果，",
+          "accent": [
+            "真结果"
+          ],
+          "source_ids": [
+            "copy:3"
+          ]
+        },
+        {
+          "text": "不是草稿",
+          "source_ids": [
+            "copy:3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "z06",
+      "type": "divider",
+      "beats": 3,
+      "chapter": "desktop",
+      "lead": "全新"
+    },
+    {
+      "id": "z07",
+      "type": "broll_caption",
+      "beats": 9,
+      "chapter": "desktop",
+      "clip": "builtin:placeholder/broll.mp4",
+      "lines": [
+        {
+          "text": "全天候",
+          "source_ids": [
+            "copy:5"
+          ]
+        },
+        {
+          "text": "替你值班。",
+          "source_ids": [
+            "copy:5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "z08",
+      "type": "ui_shot",
+      "beats": 8,
+      "chapter": "desktop",
+      "source": {
+        "kind": "rebuilt",
+        "component": "prompt_box",
+        "data": {
+          "label": "请你的助手",
+          "text": "安装同行，并接入你的收件箱。"
+        },
+        "source_ids": [
+          "copy:14"
+        ]
+      },
+      "background": "porcelain",
+      "camera": [
+        {
+          "at_beat": 0,
+          "rect": [
+            360,
+            178,
+            1200,
+            675
+          ]
+        },
+        {
+          "at_beat": 3,
+          "rect": [
+            480,
+            245,
+            960,
+            540
+          ],
+          "duration_beats": 4,
+          "ease": "sine.inOut"
+        }
+      ],
+      "overlays": [
+        {
+          "kind": "type_text",
+          "at_beat": 1,
+          "rect": [
+            420,
+            520,
+            1080,
+            80
+          ],
+          "text": "安装同行，并接入你的收件箱。",
+          "cover": "#FFFFFF",
+          "source_ids": [
+            "copy:14"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "z09",
+      "type": "divider",
+      "beats": 3,
+      "chapter": "routines",
+      "lead": "全新"
+    },
+    {
+      "id": "z10",
+      "type": "statement",
+      "beats": 6,
+      "chapter": "routines",
+      "lines": [
+        {
+          "text": "下一次，它自己就跑了",
+          "accent": [
+            "自己就跑了"
+          ],
+          "source_ids": [
+            "copy:6"
+          ]
+        }
+      ],
+      "annotations": [
+        {
+          "kind": "squiggle",
+          "target": "它自己",
+          "at_beat": 3
+        }
+      ]
+    },
+    {
+      "id": "z11",
+      "type": "plate_title",
+      "beats": 4,
+      "chapter": "routines",
+      "plate": "builtin:placeholder/plate.png",
+      "title": {
+        "text": "让每位同事各司其职",
+        "source_ids": [
+          "copy:11"
+        ]
+      }
+    },
+    {
+      "id": "z12",
+      "type": "plate_cards",
+      "beats": 8,
+      "chapter": "routines",
+      "plate": "builtin:placeholder/plate.png",
+      "title": {
+        "text": "三步搞定",
+        "source_ids": [
+          "copy:12"
+        ]
+      },
+      "layout": "checklist",
+      "cards": [
+        {
+          "text": "选同事",
+          "source_ids": [
+            "copy:13"
+          ]
+        },
+        {
+          "text": "接工具",
+          "source_ids": [
+            "copy:13"
+          ]
+        },
+        {
+          "text": "定计划",
+          "source_ids": [
+            "copy:13"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "z13",
+      "type": "omt",
+      "beats": 6,
+      "words": [
+        "还有",
+        "一件事"
+      ]
+    },
+    {
+      "id": "z14",
+      "type": "divider",
+      "beats": 3,
+      "chapter": "app",
+      "lead": "全新"
+    },
+    {
+      "id": "z15",
+      "type": "statement",
+      "beats": 5,
+      "chapter": "app",
+      "lines": [
+        {
+          "text": "同事，装进口袋。",
+          "accent": [
+            "装进口袋"
+          ],
+          "source_ids": [
+            "copy:9"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "z16",
+      "type": "end_card",
+      "beats": 16
+    }
+  ]
+}
