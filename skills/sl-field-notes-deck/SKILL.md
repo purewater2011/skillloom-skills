@@ -1,6 +1,6 @@
 ---
 name: sl-field-notes-deck
-description: Build a self-contained 16:9 HTML presentation from a user's reporting material. Use this skill for executive updates, editorial performance reviews, and publishing strategy decks that need exact copy, consistent slide styling, and a distinctive field-notes look: a saturated green canvas, fine reference grid, serif typography, and restrained data displays.
+description: "Build a self-contained 16:9 HTML presentation from a user's reporting material. Use this skill for executive updates, editorial performance reviews, and publishing strategy decks that need exact copy, consistent slide styling, and a distinctive field-notes look: a saturated green canvas, fine reference grid, serif typography, and restrained data displays."
 ---
 
 # Field Notes Deck

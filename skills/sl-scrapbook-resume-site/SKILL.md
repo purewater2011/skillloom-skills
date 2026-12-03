@@ -1,6 +1,6 @@
 ---
 name: sl-scrapbook-resume-site
-description: Build a responsive, editable resume and portfolio website with a distinctive scrapbook identity: an ink-dark canvas, cream-paper work samples, cobalt highlights, sticky-note labels, and a lanyard-inspired profile badge. Use this skill when a creative professional needs a memorable site that still makes experience, selected work, and contact details easy to scan. Deliver self-contained HTML or adapt the design to the user's existing frontend stack.
+description: "Build a responsive, editable resume and portfolio website with a distinctive scrapbook identity: an ink-dark canvas, cream-paper work samples, cobalt highlights, sticky-note labels, and a lanyard-inspired profile badge. Use this skill when a creative professional needs a memorable site that still makes experience, selected work, and contact details easy to scan. Deliver self-contained HTML or adapt the design to the user's existing frontend stack."
 ---
 
 # Scrapbook Resume Site

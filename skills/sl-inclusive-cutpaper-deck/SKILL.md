@@ -1,6 +1,6 @@
 ---
 name: sl-inclusive-cutpaper-deck
-description: Build a self-contained 16:9 HTML presentation from a user's material in an inclusive cutpaper style: layered paper shapes, editorial photo windows, rounded typography, and a consistent warm-ground palette. Use it for course-creator or design-led client executive reports that need a memorable visual identity without sacrificing exact wording, legible evidence, or clear decisions.
+description: "Build a self-contained 16:9 HTML presentation from a user's material in an inclusive cutpaper style: layered paper shapes, editorial photo windows, rounded typography, and a consistent warm-ground palette. Use it for course-creator or design-led client executive reports that need a memorable visual identity without sacrificing exact wording, legible evidence, or clear decisions."
 ---
 
 # Inclusive Cutpaper Deck

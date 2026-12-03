@@ -31,11 +31,8 @@ npx skills add purewater2011/skillloom-skills --list
 npx skills add purewater2011/skillloom-skills --skill sl-beacon-saas-landing-page -g -a claude-code -y
 ```
 
-The first command lists the skills the tool finds in this repo and installs nothing. The second installs one of them
-into `~/.claude/skills/` (`-g` is your user folder, `-a claude-code` the agent, `-y` skips the confirmation).
-
-The tool reads each `SKILL.md`'s frontmatter strictly and skips, with a warning, a skill it cannot parse, so the list
-can be shorter than 33: copy a skipped skill by hand (see "By hand" below). A skill with its own render engine (a `package.json` in its folder) needs one more step after installing: `cd ~/.claude/skills/sl-cross-device-sync-reveal-motion-clip && npm ci`.
+The first command lists the skills in this repo and installs nothing. The second installs one of them
+into `~/.claude/skills/` (`-g` is your user folder, `-a claude-code` the agent, `-y` skips the confirmation). A skill with its own render engine (a `package.json` in its folder) needs one more step after installing: `cd ~/.claude/skills/sl-cross-device-sync-reveal-motion-clip && npm ci`.
 
 ### As a Claude Code plugin
 

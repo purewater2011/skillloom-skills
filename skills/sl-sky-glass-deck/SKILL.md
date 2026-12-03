@@ -1,6 +1,6 @@
 ---
 name: sl-sky-glass-deck
-description: Creates a self-contained 16:9 HTML presentation for executive reporting in media and publishing. Use it when a client needs precise, readable slides with an editorial-photography feel: luminous CSS-built compositions, restrained glass panels, strong rules, and consistent typography. No external images, fonts, or network access are required.
+description: "Creates a self-contained 16:9 HTML presentation for executive reporting in media and publishing. Use it when a client needs precise, readable slides with an editorial-photography feel: luminous CSS-built compositions, restrained glass panels, strong rules, and consistent typography. No external images, fonts, or network access are required."
 ---
 
 # Sky Glass Deck
