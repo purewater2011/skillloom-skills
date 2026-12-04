@@ -27,8 +27,8 @@ npx skillloom-cli install <slug>
 ### With the skills CLI
 
 ```bash
-npx skills add purewater2011/skillloom-skills --list
-npx skills add purewater2011/skillloom-skills --skill sl-beacon-saas-landing-page -g -a claude-code -y
+npx skills add skillloomhq/skillloom-skills --list
+npx skills add skillloomhq/skillloom-skills --skill sl-beacon-saas-landing-page -g -a claude-code -y
 ```
 
 The first command lists the skills in this repo and installs nothing. The second installs one of them
@@ -39,7 +39,7 @@ into `~/.claude/skills/` (`-g` is your user folder, `-a claude-code` the agent, 
 All 33 at once, kept up to date:
 
 ```bash
-claude plugin marketplace add purewater2011/skillloom-skills
+claude plugin marketplace add skillloomhq/skillloom-skills
 claude plugin install skillloom@skillloom
 ```
 
@@ -48,7 +48,7 @@ claude plugin install skillloom@skillloom
 Or copy the folder straight into your agent's skills directory — these are plain files.
 
 ```bash
-git clone https://github.com/purewater2011/skillloom-skills
+git clone https://github.com/skillloomhq/skillloom-skills
 cp -r skillloom-skills/skills/sl-beacon-saas-landing-page ~/.claude/skills/
 ```
 
